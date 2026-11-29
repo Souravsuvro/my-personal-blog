@@ -6,6 +6,7 @@ import Contact from '../components/Contact';
 import SEO from '../components/SEO';
 import { useScroll } from '../context/ScrollContext';
 import Hero from '../components/Hero';
+import AiDeskTeaser from '../components/AiDeskTeaser';
 import LatestBlogsSlider from '../components/LatestBlogsSlider';
 import ShareLanding from '../components/ShareLanding';
 
@@ -42,6 +43,7 @@ const Home: React.FC = () => {
         description="Full Stack Developer & Tech Enthusiast showcasing projects, insights, and professional journey."
       />
       <Hero />
+      <AiDeskTeaser />
       <About />
       <LatestWorks />
       <LatestBlogsSlider />

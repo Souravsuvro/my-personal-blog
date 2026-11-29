@@ -20,6 +20,7 @@ A modern, responsive personal portfolio blog showcasing my projects, blog posts,
 - 📝 Markdown Blog Post Rendering
 - 🔍 Blog Search and Filtering
 - 🚀 Smooth Animations with Framer Motion
+- 🧠 AI Desk at `/tools` — brief, reply, prompt, clarity score, optional on-device rewrite (no API key)
 
 ## 🛠 Development Setup
 

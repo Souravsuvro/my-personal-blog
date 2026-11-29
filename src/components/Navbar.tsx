@@ -10,6 +10,7 @@ const NAV_LINKS: { to: string; label: string; hash?: string }[] = [
   { to: "/#latest-works", label: "Work", hash: "latest-works" },
   { to: "/templates", label: "Templates" },
   { to: "/games", label: "Games" },
+  { to: "/tools", label: "AI Desk" },
   { to: "/blog", label: "Blog" },
   { to: "/#contact", label: "Contact", hash: "contact" },
 ];
