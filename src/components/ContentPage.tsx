@@ -9,15 +9,24 @@ type Props = {
   path: string;
   children: React.ReactNode;
   keywords?: string;
+  schemaMarkup?: Record<string, unknown> | Record<string, unknown>[];
 };
 
-const ContentPage: React.FC<Props> = ({ title, description, path, children, keywords }) => (
+const ContentPage: React.FC<Props> = ({
+  title,
+  description,
+  path,
+  children,
+  keywords,
+  schemaMarkup,
+}) => (
   <div className="container mx-auto max-w-3xl px-4 pb-24 pt-28">
     <SEO
       title={`${title} | Sourav Sarker Suvra`}
       description={description}
       url={`${SITE_URL}${path}`}
       keywords={keywords}
+      schemaMarkup={schemaMarkup}
     />
     <p className="text-xs font-medium uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-300">
       Sourav Sarker Suvra
