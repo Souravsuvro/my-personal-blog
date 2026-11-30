@@ -3,7 +3,6 @@ import { Routes, Route } from 'react-router-dom';
 import Layout from '../components/Layout';
 import Loader from '../components/Loader'; 
 
-// Lazy load pages
 const Home = lazy(() => import('../pages/Home'));
 const Blog = lazy(() => import('../pages/Blog'));
 const BlogDetails = lazy(() => import('../pages/BlogDetails'));
@@ -11,6 +10,12 @@ const NotFound = lazy(() => import('../pages/NotFound'));
 const BrainGames = lazy(() => import('../pages/BrainGames'));
 const TemplateDesigns = lazy(() => import('../pages/TemplateDesigns'));
 const AiDesk = lazy(() => import('../pages/AiDesk'));
+const Services = lazy(() => import('../pages/Services'));
+const Pricing = lazy(() => import('../pages/Pricing'));
+const Products = lazy(() => import('../pages/Products'));
+const FAQ = lazy(() => import('../pages/FAQ'));
+const Privacy = lazy(() => import('../pages/Privacy'));
+const Terms = lazy(() => import('../pages/Terms'));
 
 const AppRouter: React.FC = () => {
   return (
@@ -23,6 +28,12 @@ const AppRouter: React.FC = () => {
           <Route path="/games" element={<BrainGames />} />
           <Route path="/templates" element={<TemplateDesigns />} />
           <Route path="/tools" element={<AiDesk />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/products" element={<Products />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
