@@ -1,5 +1,6 @@
 import React from "react";
 import ContentPage from "../components/ContentPage";
+import { SITE_URL } from "../data/siteLinks";
 
 const FAQS: { q: string; a: string }[] = [
   {
@@ -28,16 +29,34 @@ const FAQS: { q: string; a: string }[] = [
   },
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: FAQS.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+  url: `${SITE_URL}/faq`,
+};
+
 const FAQ: React.FC = () => (
   <ContentPage
     title="FAQ"
     path="/faq"
     description="Straight answers about engagement, stack, data, and how AI Desk fits the process."
     keywords="FAQ web developer, hire React developer, project process"
+    schemaMarkup={faqSchema}
   >
     <dl className="space-y-6">
       {FAQS.map((item) => (
-        <div key={item.q} className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/5">
+        <div
+          key={item.q}
+          className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-white/10 dark:bg-white/5"
+        >
           <dt className="font-semibold text-slate-900 dark:text-white">{item.q}</dt>
           <dd className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">{item.a}</dd>
         </div>
