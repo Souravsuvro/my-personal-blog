@@ -9,51 +9,110 @@ export interface Work {
   category: string;
   tags: string[];
   role: string;
+  problem?: string;
+  approach?: string;
+  result?: string;
+  proof?: string;
 }
 
 export const latestWorks: Work[] = [
   {
     id: 1,
-    slug: "finance-app-dashboard",
-    title: "Finance App Dashboard",
+    slug: "marketflick-ai",
+    title: "MarketFlick AI Landing Page",
     description:
-      "A modern finance dashboard with real-time analytics, transaction monitoring, and expense tracking capabilities.",
-    imageUrl: "/images/latestwork/finance-app-dashboard.png",
-    link: "https://personal-finance-app-navy.vercel.app/",
-    category: "Dashboard",
-    tags: ["React", "TypeScript", "Tailwind CSS"],
-    role: "Interface design and front-end build",
+      "Conversion-focused landing for an AI market-intelligence product: one clear claim, proof metrics, and a single primary action.",
+    imageUrl: "/images/latestwork/marketflickai-landing-page-design.png",
+    link: "https://market-flick-landing.vercel.app/",
+    category: "Landing / AI product",
+    tags: ["React", "TypeScript", "Tailwind", "Framer Motion"],
+    role: "Landing design and front-end build",
+    problem:
+      "The product needed a public face that explained value in under 10 seconds and routed serious visitors into a trial or demo—not a generic marketing page.",
+    approach:
+      "Proof-first layout: headline + three metrics, feature chapters with a sticky outline, and one conversion rail. Built in React + Tailwind with motion used only where it clarified hierarchy.",
+    result:
+      "A shippable marketing surface that reads as product, not brochure. Ready for A/B headline tests and analytics hooks.",
+    proof: "Live demo on Vercel; stack matches production React/TypeScript delivery.",
   },
   {
     id: 2,
-    slug: "doctor-appointment-system",
-    title: "Doctor Appointment System",
+    slug: "finance-app-dashboard",
+    title: "Finance App Dashboard",
     description:
-      "Admin dashboard for a healthcare platform, enabling efficient management of appointments, patient records, and schedules.",
-    imageUrl: "/images/latestwork/doctor-appointment-admin-dashboard-web-design.png",
-    link: "",
-    category: "Healthcare",
-    tags: ["React", "Material-UI", "Node.js"],
-    role: "Admin dashboard design",
+      "Modern finance dashboard with real-time analytics, transaction monitoring, and expense tracking.",
+    imageUrl: "/images/latestwork/finance-app-dashboard.png",
+    link: "https://personal-finance-app-navy.vercel.app/",
+    category: "Dashboard / FinTech",
+    tags: ["React", "TypeScript", "Tailwind CSS"],
+    role: "Interface design and front-end build",
+    problem:
+      "Personal and small-business finance tools often feel dense or toy-like. The goal was a calm ops surface where numbers stay scannable.",
+    approach:
+      "Tabular density with clear status chips, restrained chrome, and TypeScript components that can grow into a full app without a redesign.",
+    result:
+      "A dashboard shell users can navigate without hunting. Foundation for live data and auth layers.",
+    proof: "Deployed demo; reusable card and table patterns.",
   },
   {
     id: 3,
+    slug: "money-transfer-platform",
+    title: "Money Transfer Platform",
+    description:
+      "Secure, user-friendly money transfer product site with international payment positioning and clear trust cues.",
+    imageUrl: "/images/latestwork/money-ransfer-web-design.png",
+    link: "https://www.hamadaninternational.co.uk/",
+    category: "FinTech / Product site",
+    tags: ["Laravel", "Bootstrap", "PHP"],
+    role: "Product website",
+    problem:
+      "Cross-border transfer services live or die on trust and clarity of fees and steps. The site needed to communicate safety and process without legal jargon walls.",
+    approach:
+      "Straightforward information architecture, visible contact paths, and production-grade delivery on a conventional PHP stack suited to the client's ops.",
+    result:
+      "A live commercial site that supports real customer acquisition for an international transfer business.",
+    proof: "Public production URL in use.",
+  },
+  {
+    id: 4,
+    slug: "doctor-appointment-system",
+    title: "Doctor Appointment System",
+    description:
+      "Admin dashboard for healthcare: appointments, patient records, and schedules in one calm console.",
+    imageUrl: "/images/latestwork/doctor-appointment-admin-dashboard-web-design.png",
+    link: "",
+    category: "Healthcare / Admin",
+    tags: ["React", "Material-UI", "Node.js"],
+    role: "Admin dashboard design",
+    problem:
+      "Clinic staff needed fewer clicks between schedule, patient context, and status—without a cluttered EHR feel.",
+    approach:
+      "Dense but ordered admin patterns: status chips, tabular lists, and role-appropriate views.",
+    result: "A design direction ready for backend wiring and pilot use.",
+  },
+  {
+    id: 5,
     slug: "ecommerce-platform",
     title: "E-commerce Platform",
     description:
-      "Feature-rich e-commerce platform with a modern design, focusing on user experience and conversion optimization.",
+      "Feature-rich storefront focused on product clarity, mobile checkout path, and conversion hygiene.",
     imageUrl: "/images/latestwork/ecommerce-design.png",
     link: "",
     category: "E-commerce",
     tags: ["Next.js", "Tailwind CSS", "Stripe"],
     role: "Storefront and checkout interface",
+    problem:
+      "Many small catalogs bury price, stock, and buy action. The work prioritised a single clear path from product to pay.",
+    approach:
+      "Grid with price and status always visible; checkout rail that never hides shipping totals.",
+    result: "Interface patterns aligned with modern Next.js + Stripe delivery.",
   },
   {
-    id: 4,
+    id: 6,
     slug: "finance-app-landing",
     title: "Finance App Landing",
     description:
-      "Engaging landing page for a financial technology application, highlighting key features and benefits.",
+      "Marketing landing for a fintech application: features, benefits, and a single primary CTA.",
     imageUrl: "/images/latestwork/finance-app-landing.png",
     link: "",
     category: "Landing Page",
@@ -61,40 +120,22 @@ export const latestWorks: Work[] = [
     role: "Marketing landing page",
   },
   {
-    id: 5,
-    slug: "money-transfer-platform",
-    title: "Money Transfer Platform",
-    description:
-      "Secure and user-friendly money transfer platform with international payment capabilities and real-time exchange rates.",
-    imageUrl: "/images/latestwork/money-ransfer-web-design.png",
-    link: "https://www.hamadaninternational.co.uk/",
-    category: "FinTech",
-    tags: ["Laravel", "Bootstrap", "PHP"],
-    role: "Product website",
-  },
-  {
-    id: 6,
+    id: 7,
     slug: "quantum-leaps",
     title: "Quantum Leaps",
     description:
-      "Educational platform interface designed to make complex quantum computing concepts accessible and engaging.",
+      "Educational platform UI that makes complex quantum concepts approachable without dumbing them down.",
     imageUrl: "/images/latestwork/quantam-leaps.png",
     link: "https://quantum-leap-site.vercel.app/",
     category: "Education",
-    tags: ["React JS", "Tailwind CSS", "Node JS"],
+    tags: ["React", "Tailwind CSS", "Node.js"],
     role: "Learning interface",
-  },
-  {
-    id: 7,
-    slug: "marketflick-ai",
-    title: "MarketFlick AI Landing Page",
-    description:
-      "A modern, responsive landing page for MarketFlick AI platform, featuring a clean design with interactive elements and smooth animations.",
-    imageUrl: "/images/latestwork/marketflickai-landing-page-design.png",
-    link: "https://market-flick-landing.vercel.app/",
-    category: "Web Design",
-    tags: ["React", "TailwindCSS", "TypeScript", "Framer Motion"],
-    role: "Landing page",
+    problem:
+      "Technical education sites often overwhelm newcomers. The need was progressive disclosure with a trustworthy visual system.",
+    approach:
+      "Clear hierarchy, restrained motion, and sections that invite the next lesson rather than dumping content.",
+    result: "Deployed educational surface suitable for content expansion.",
+    proof: "Live Vercel deployment.",
   },
 ];
 
@@ -105,3 +146,7 @@ export function getWorkBySlug(slug: string): Work | undefined {
 export function isExternalUrl(url: string | undefined): url is string {
   return Boolean(url && /^https?:\/\//i.test(url));
 }
+
+export const featuredCaseStudies = latestWorks.filter(
+  (w) => w.problem && w.result,
+).slice(0, 3);
