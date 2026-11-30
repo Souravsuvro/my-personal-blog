@@ -1,38 +1,48 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
   build: {
+    target: "es2020",
+    cssCodeSplit: true,
+    cssMinify: true,
+    sourcemap: false,
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 600,
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (id.includes('node_modules')) {
-            if (
-              id.includes('recharts') || 
-              id.includes('react-syntax-highlighter') || 
-              id.includes('unsplash-js')
-            ) {
-              return 'vendor-charts';
-            }
-            if (
-              id.includes('framer-motion') || 
-              id.includes('react-type-animation')
-            ) {
-              return 'vendor-animations';
-            }
-            return 'vendor';
+          if (!id.includes("node_modules")) return;
+          if (
+            id.includes("recharts") ||
+            id.includes("react-syntax-highlighter") ||
+            id.includes("unsplash-js")
+          ) {
+            return "vendor-charts";
           }
+          if (id.includes("framer-motion")) {
+            return "vendor-animations";
+          }
+          if (
+            id.includes("react-dom") ||
+            id.includes("/react/") ||
+            id.includes("scheduler")
+          ) {
+            return "vendor-react";
+          }
+          if (id.includes("react-router")) {
+            return "vendor-router";
+          }
+          return "vendor";
         },
-        entryFileNames: 'assets/[name]-[hash].js',
-        chunkFileNames: 'assets/[name]-[hash].js',
-        assetFileNames: 'assets/[name]-[hash].[ext]'
-      }
+        entryFileNames: "assets/[name]-[hash].js",
+        chunkFileNames: "assets/[name]-[hash].js",
+        assetFileNames: "assets/[name]-[hash].[ext]",
+      },
     },
-    chunkSizeWarningLimit: 1000,
-    cssCodeSplit: true,
     manifest: true,
-    outDir: 'dist',
-    assetsDir: 'assets'
-  }
+    outDir: "dist",
+    assetsDir: "assets",
+  },
 });
