@@ -121,6 +121,8 @@ const LatestWorks: React.FC = () => {
                     <img
                       src={work.imageUrl}
                       alt={work.title}
+                      loading="lazy"
+                      decoding="async"
                       className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-700"
                       onError={(e) => {
                         const target = e.target as HTMLImageElement;

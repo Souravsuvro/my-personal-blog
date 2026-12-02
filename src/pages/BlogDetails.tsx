@@ -184,7 +184,8 @@ const BlogDetails: React.FC = () => {
                 src={imageUrl}
                 alt={blogPost.title}
                 className="w-full h-64 md:h-96 object-cover"
-                loading="eager"
+                decoding="async"
+                fetchPriority="high"
               />
             </div>
           )}
@@ -213,6 +214,9 @@ const BlogDetails: React.FC = () => {
                 <img
                   src={blogPost.author.avatar}
                   alt={blogPost.author.name}
+                  width={48}
+                  height={48}
+                  decoding="async"
                   className="w-12 h-12 rounded-full border-2 border-blue-200"
                 />
                 <div>
@@ -307,6 +311,10 @@ const BlogDetails: React.FC = () => {
               <img
                 src={blogPost.author.avatar}
                 alt={blogPost.author.name}
+                width={64}
+                height={64}
+                loading="lazy"
+                decoding="async"
                 className="w-16 h-16 rounded-full"
               />
               <div className="flex-1">

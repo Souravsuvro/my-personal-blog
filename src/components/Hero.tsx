@@ -334,6 +334,10 @@ const Hero = () => {
           <img 
             src="/images/sourav.png" 
             alt="Sourav Suvra" 
+            width={512}
+            height={465}
+            fetchPriority="high"
+            decoding="async"
             data-component="hero-profile-image-src"
             className="w-full h-full object-cover"
           />

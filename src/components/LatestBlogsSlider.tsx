@@ -146,6 +146,8 @@ const LatestBlogsSlider: React.FC = () => {
                               <img
                                 src={loadedImages[pageIndex * itemsPerSlide + index]}
                                 alt={blog.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500"
                               />
                             ) : (
@@ -180,6 +182,10 @@ const LatestBlogsSlider: React.FC = () => {
                                   <img
                                     src={blog.author.avatar}
                                     alt={blog.author.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width={32}
+                                    height={32}
                                     className="object-cover"
                                   />
                                 </div>

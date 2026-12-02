@@ -142,6 +142,8 @@ const CompanyCard: React.FC<{ company: Company; index: number }> = ({ company, i
             <img 
               src={company.logo} 
               alt={`${company.name} logo`}
+              loading="lazy"
+              decoding="async"
               className="w-16 h-16 lg:w-20 lg:h-20 object-contain"
             />
           ) : (
@@ -298,6 +300,7 @@ const FeaturedProjectsSlider: React.FC<{
           className="w-full h-full object-cover"
           muted
           playsInline
+          preload="none"
           onLoadedMetadata={handleVideoLoadedMetadata}
         />
 

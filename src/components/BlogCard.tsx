@@ -69,6 +69,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, variant = "default", classNam
       <img 
         src={imageUrl} 
         alt={post.title} 
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
     );

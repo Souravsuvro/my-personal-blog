@@ -105,7 +105,7 @@ const CaseStudy: React.FC = () => {
             light ? "border-slate-200 bg-white" : "border-white/10 bg-[#141414]"
           }`}
         >
-          <img src={work.imageUrl} alt={`${work.title} screenshot`} className="h-auto w-full" />
+          <img src={work.imageUrl} alt={`${work.title} screenshot`} decoding="async" className="h-auto w-full" />
         </figure>
 
         {(work.problem || work.approach || work.result) && (
@@ -177,7 +177,7 @@ const CaseStudy: React.FC = () => {
                     light ? "border-slate-200 bg-white" : "border-white/10 bg-[#141414]"
                   }`}
                 >
-                  <img src={item.imageUrl} alt="" className="h-36 w-full object-cover" />
+                  <img src={item.imageUrl} alt="" loading="lazy" decoding="async" className="h-36 w-full object-cover" />
                   <p className="p-3 text-sm font-semibold">{item.title}</p>
                 </Link>
               ))}
