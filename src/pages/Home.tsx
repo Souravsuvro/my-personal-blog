@@ -90,5 +90,5 @@ const Home: React.FC = () => {
     </motion.div>
   );
 };
-
+ 
 export default Home;
