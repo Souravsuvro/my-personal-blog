@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ScrollProvider } from '../context/ScrollContext';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import SiteAsk from './SiteAsk';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -24,6 +25,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <div className="min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-grow">{children}</main>
+        <SiteAsk />
         <Footer />
       </div>
     </ScrollProvider>

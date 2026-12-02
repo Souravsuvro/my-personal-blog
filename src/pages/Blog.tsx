@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext';
 import { blogPosts } from '../data/blogPosts';
 import BlogCard from '../components/BlogCard';
 import SEO from '../components/SEO';
+import { SITE_URL } from '../data/siteLinks';
 
 const Blog: React.FC = () => {
   const { theme } = useTheme();
@@ -42,22 +43,22 @@ const Blog: React.FC = () => {
     "@type": "Blog",
     "name": "Sourav Suvra's Blog",
     "description": "Technology insights, tutorials, and professional journey of a Full Stack Developer",
-    "url": "https://www.souravsuvra.com/blog",
+    "url": `${SITE_URL}/blog`,
     "author": {
       "@type": "Person",
       "name": "Sourav Suvra",
-      "url": "https://www.souravsuvra.com"
+      "url": SITE_URL
     },
     "publisher": {
       "@type": "Organization",
       "name": "Sourav Suvra",
-      "url": "https://www.souravsuvra.com"
+      "url": SITE_URL
     },
     "blogPost": blogPosts.map(post => ({
       "@type": "BlogPosting",
       "headline": post.title,
       "description": post.excerpt,
-      "url": `https://www.souravsuvra.com/blog/${post.slug}`,
+      "url": `${SITE_URL}/blog/${post.slug}`,
       "datePublished": post.publishedDate,
       "author": {
         "@type": "Person",
@@ -72,7 +73,7 @@ const Blog: React.FC = () => {
         title="Blog | Sourav Suvra - Tech Insights & Tutorials"
         description="Explore technology insights, tutorials, and industry updates. Discover articles about React, TypeScript, web development, career growth, and emerging technologies."
         keywords="Tech Blog, React Tutorials, TypeScript, Web Development, Career Growth, Software Engineering, Technology Insights"
-        url="https://www.souravsuvra.com/blog"
+        url={`${SITE_URL}/blog`}
         schemaMarkup={blogSchema}
       />
 
@@ -93,7 +94,22 @@ const Blog: React.FC = () => {
               My Blog
             </h1>
             <p className={`text-lg max-w-2xl mx-auto ${theme === 'dark' ? 'text-gray-300' : 'text-gray-600'}`}>
-              Exploring technology, sharing insights, and documenting my journey in software development.
+              Delivery notes, client tools, and how I ship React/TypeScript work between the UK and Bangladesh.
+            </p>
+            <p className="mt-4">
+              <a
+                href="/rss.xml"
+                className={`${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'} text-sm font-medium`}
+              >
+                RSS feed
+              </a>
+              <span className="mx-2 text-slate-400">·</span>
+              <Link
+                to="/resources"
+                className={`${theme === 'dark' ? 'text-blue-400' : 'text-blue-600'} text-sm font-medium`}
+              >
+                Resources
+              </Link>
             </p>
           </header>
 

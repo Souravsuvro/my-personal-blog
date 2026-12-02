@@ -17,6 +17,7 @@ const FAQ = lazy(() => import("../pages/FAQ"));
 const Privacy = lazy(() => import("../pages/Privacy"));
 const Terms = lazy(() => import("../pages/Terms"));
 const CaseStudy = lazy(() => import("../pages/CaseStudy"));
+const Resources = lazy(() => import("../pages/Resources"));
 
 const AppRouter: React.FC = () => {
   return (
@@ -34,6 +35,7 @@ const AppRouter: React.FC = () => {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/products" element={<Products />} />
           <Route path="/faq" element={<FAQ />} />
+          <Route path="/resources" element={<Resources />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />

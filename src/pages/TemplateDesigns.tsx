@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
-import { SITE_URL } from "../data/siteLinks";
+import Breadcrumbs from "../components/Breadcrumbs";
+import SocialShareButtons from "../components/SocialShareButtons";
+import { SITE_URL, shareUrl } from "../data/siteLinks";
 
 type Category = "All" | "Portfolio" | "Landing" | "Dashboard" | "Commerce" | "Blog";
 
@@ -153,7 +155,57 @@ article{max-width:68ch;margin:0 auto} h1{font-size:2.5rem;line-height:1.05} p{fo
 body{margin:0;font-family:system-ui;background:#0a0a0a;color:#f4f4f5;padding:2rem}
 a{display:flex;justify-content:space-between;padding:1.25rem 0;border-bottom:1px solid #333;text-decoration:none;color:inherit}
 .n{font-family:monospace;font-size:12px;color:#a3a3a3}
-</style></head><body><a><span class="n">01</span><span>MarketFlick AI</span><span class="n">+38% trial</span></a></body></html>`,
+</style></head><body><a><span class="n">01</span><span>MarketFlick AI</span><span class="n">Live demo</span></a></body></html>`,
+  },
+  {
+    id: "resume-plain",
+    title: "Plain résumé",
+    category: "Portfolio",
+    price: 0,
+    desc: "Printable one-pager: name, role, selected work with live URLs, no fake metrics.",
+    codeSnippet: `export function Resume() {
+  return (
+    <article className="mx-auto max-w-2xl py-16">
+      <h1 className="text-4xl">Sourav Sarker Suvra</h1>
+      <p className="mt-2 text-sm text-gray-500">Full-stack product engineer · UK / Bangladesh</p>
+      <h2 className="mt-10 text-xs uppercase tracking-widest text-gray-400">Selected work</h2>
+      <ul className="mt-4 space-y-3 text-sm">
+        <li>MarketFlick AI landing — React, TypeScript</li>
+        <li>Personal finance dashboard — Next.js</li>
+      </ul>
+    </article>
+  );
+}`,
+    previewHtml: `<!DOCTYPE html><html><head><style>
+body{margin:0;font-family:system-ui;background:#fafafa;color:#111;padding:2.5rem 1.5rem}
+h1{font-size:2rem;margin:0} .m{color:#6b7280;font-size:14px;margin-top:8px}
+h2{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9ca3af;margin:2rem 0 .75rem}
+li{font-size:14px;margin:.4rem 0}
+</style></head><body><h1>Sourav Sarker Suvra</h1><p class="m">Full-stack product engineer · UK / Bangladesh</p><h2>Selected work</h2><ul><li>MarketFlick AI landing</li><li>Personal finance dashboard</li></ul></body></html>`,
+  },
+  {
+    id: "case-study-sheet",
+    title: "Case-study sheet",
+    category: "Blog",
+    price: 0,
+    desc: "Problem, approach, stack, outcome — the same structure used on /work pages.",
+    codeSnippet: `export function CaseSheet({ title }: { title: string }) {
+  return (
+    <article className="grid gap-8 md:grid-cols-3">
+      <div><h2 className="text-xs uppercase tracking-wide text-gray-500">Problem</h2><p>{title}</p></div>
+      <div><h2 className="text-xs uppercase tracking-wide text-gray-500">Approach</h2><p>Proof-first layout.</p></div>
+      <div><h2 className="text-xs uppercase tracking-wide text-gray-500">Outcome</h2><p>Public demo URL.</p></div>
+    </article>
+  );
+}`,
+    previewHtml: `<!DOCTYPE html><html><head><style>
+body{margin:0;font-family:system-ui;background:#0c0c0c;color:#eee;padding:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+h2{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9ca3af} p{font-size:14px}
+</style></head><body>
+<div><h2>Problem</h2><p>Explain value in ten seconds.</p></div>
+<div><h2>Approach</h2><p>Proof-first layout.</p></div>
+<div><h2>Outcome</h2><p>Public demo URL.</p></div>
+</body></html>`,
   },
 ];
 
@@ -322,14 +374,20 @@ ${blocks
         url={`${SITE_URL}/templates`}
       />
       <div className="mx-auto max-w-7xl">
+        <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: "Templates" }]} />
         <Link to="/" className="mb-8 inline-flex text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
           ← Home
         </Link>
         <div className="mb-12 text-center">
           <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-6xl">Template Designs</h1>
           <p className="mx-auto max-w-2xl text-lg text-slate-600 dark:text-gray-400">
-            Production-ready patterns. Preview live, assemble a page, export to CodeSandbox or your editor.
+            Production-ready patterns. Preview live, assemble a page, export HTML or TSX. Commission custom work via AI Desk.
           </p>
+          <SocialShareButtons
+            title="Template Designs — Sourav Suvra"
+            url={shareUrl("/templates")}
+            description="Free UI templates and a live page builder."
+          />
         </div>
 
         {/* Filters */}

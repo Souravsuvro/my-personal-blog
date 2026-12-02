@@ -141,6 +141,48 @@ export const blogPosts: BlogPost[] = [
     categories: ["Industry News"],
     tags: ["Entrepreneurship", "Digital Strategy", "Growth"],
     isFeatured: false
+  },
+  {
+    id: 10,
+    title: "Briefing a project in minutes, not a week of email",
+    slug: "briefing-with-ai-desk",
+    excerpt:
+      "Why I built AI Desk on this site: a structured brief, a copy-ready reply, and a scope sketch clients can send without an API key.",
+    coverImage: "/images/sourav.png",
+    readTime: 4,
+    publishedDate: "2026-11-18",
+    author,
+    categories: ["Personal Insights"],
+    tags: ["AI Desk", "Client intake", "Product engineering"],
+    isFeatured: true
+  },
+  {
+    id: 11,
+    title: "What a conversion landing actually has to do",
+    slug: "conversion-landing-marketflick",
+    excerpt:
+      "Notes from shipping the MarketFlick AI landing: one claim, visible proof, one action — and a live URL you can inspect.",
+    coverImage: "/images/latestwork/marketflickai-landing-page-design.png",
+    readTime: 5,
+    publishedDate: "2026-11-22",
+    author,
+    categories: ["Portfolio Projects"],
+    tags: ["React", "Landing pages", "MarketFlick"],
+    isFeatured: true
+  },
+  {
+    id: 12,
+    title: "Working a product across UK and Bangladesh hours",
+    slug: "uk-bangladesh-delivery",
+    excerpt:
+      "How I run delivery between UK overlap and Bangladesh hours: written briefs, async updates, and a first version people can actually open.",
+    coverImage: "/images/sourav.png",
+    readTime: 4,
+    publishedDate: "2026-12-01",
+    author,
+    categories: ["Personal Insights"],
+    tags: ["Remote work", "Delivery", "TypeScript"],
+    isFeatured: false
   }
 ];
 

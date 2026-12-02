@@ -72,11 +72,27 @@ export const PROFILE_LINKS: ProfileLink[] = [
   },
 ];
 
+export function pageUrl(path = "/"): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized === "/") return `${SITE_URL}/`;
+  return `${SITE_URL}${normalized}`;
+}
+
+export function shareUrl(path: string): string {
+  if (typeof window !== "undefined" && window.location?.origin) {
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    return `${window.location.origin}${normalized}`;
+  }
+  return pageUrl(path);
+}
+
 export const NAV_EXTRA = [
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
   { to: "/products", label: "Products" },
+  { to: "/resources", label: "Resources" },
   { to: "/faq", label: "FAQ" },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 export const LEGAL_NAV = [

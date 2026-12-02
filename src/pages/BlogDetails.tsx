@@ -1,13 +1,14 @@
 // src/pages/BlogDetails.tsx
 import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
-import { FaClock, FaCalendar, FaTag, FaArrowLeft, FaShare, FaBookmark, FaTwitter, FaLinkedin, FaFacebook } from 'react-icons/fa';
+import { FaClock, FaCalendar, FaTag, FaArrowLeft } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
 import { getBlogBySlug, blogPosts } from '../data/blogPosts';
 import { getBlogContent } from '../data/blogContent';
 import SocialShareButtons from '../components/SocialShareButtons';
 import { StructuredData } from '../components/StructuredData';
+import SEO from '../components/SEO';
+import { PROFILE_LINKS, SITE_URL, shareUrl } from '../data/siteLinks';
 
 const BlogDetails: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -67,8 +68,16 @@ const BlogDetails: React.FC = () => {
     loadImage();
   }, [blogPost.coverImage]);
 
-  const canonicalUrl = `https://www.souravsuvra.com/blog/${slug}`;
-  const ogImageUrl = imageUrl || 'https://www.souravsuvra.com/og-image.png';
+  const canonicalUrl = `${SITE_URL}/blog/${slug}`;
+  const ogImageUrl = imageUrl
+    ? imageUrl.startsWith('http')
+      ? imageUrl
+      : `${SITE_URL}${imageUrl}`
+    : `${SITE_URL}/og-image.png`;
+  const liveShare = shareUrl(`/blog/${slug}`);
+  const githubHref = PROFILE_LINKS.find((l) => l.id === 'github')?.href;
+  const linkedinHref = PROFILE_LINKS.find((l) => l.id === 'linkedin')?.href;
+  const xHref = PROFILE_LINKS.find((l) => l.id === 'x')?.href;
   
   const articleSchema = {
     "@context": "https://schema.org",
@@ -79,14 +88,14 @@ const BlogDetails: React.FC = () => {
     "author": {
       "@type": "Person",
       "name": blogPost.author.name,
-      "url": "https://www.souravsuvra.com"
+      "url": SITE_URL
     },
     "publisher": {
       "@type": "Organization",
       "name": "Sourav Suvra",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.souravsuvra.com/favicon.svg"
+        "url": `${SITE_URL}/favicon.svg`
       }
     },
     "datePublished": blogPost.publishedDate,
@@ -103,35 +112,18 @@ const BlogDetails: React.FC = () => {
 
   return (
     <>
-      {/* SEO Meta Tags */}
-      <Helmet>
-        <title>{blogPost.title} | Sourav Suvra - Full Stack Developer</title>
-        <meta name="description" content={blogPost.excerpt} />
-        <meta name="keywords" content={blogPost.tags.join(', ')} />
-        <meta name="author" content={blogPost.author.name} />
-        <link rel="canonical" href={canonicalUrl} />
-        
-        {/* Open Graph Meta Tags */}
-        <meta property="og:title" content={blogPost.title} />
-        <meta property="og:description" content={blogPost.excerpt} />
-        <meta property="og:image" content={ogImageUrl} />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:type" content="article" />
-        <meta property="og:site_name" content="Sourav Suvra" />
-        <meta property="article:published_time" content={blogPost.publishedDate} />
-        <meta property="article:author" content={blogPost.author.name} />
-        <meta property="article:section" content={blogPost.categories[0]} />
-        {blogPost.tags.map(tag => (
-          <meta key={tag} property="article:tag" content={tag} />
-        ))}
-
-        {/* Twitter Card Meta Tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={blogPost.title} />
-        <meta name="twitter:description" content={blogPost.excerpt} />
-        <meta name="twitter:image" content={ogImageUrl} />
-        <meta name="twitter:creator" content="@souravsuvra" />
-      </Helmet>
+      <SEO
+        title={`${blogPost.title} | Sourav Suvra`}
+        description={blogPost.excerpt}
+        keywords={blogPost.tags.join(', ')}
+        image={ogImageUrl}
+        url={canonicalUrl}
+        type="article"
+        author={blogPost.author.name}
+        publishedTime={blogPost.publishedDate}
+        articleSection={blogPost.categories[0]}
+        articleTags={blogPost.tags}
+      />
 
       <StructuredData type="BlogPosting" data={articleSchema} />
 
@@ -247,15 +239,6 @@ const BlogDetails: React.FC = () => {
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="flex items-center space-x-3">
-              <button className={`p-2 rounded-lg ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'} transition-colors`}>
-                <FaBookmark />
-              </button>
-              <button className={`p-2 rounded-lg ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700 text-gray-300' : 'bg-gray-100 hover:bg-gray-200 text-gray-700'} transition-colors`}>
-                <FaShare />
-              </button>
-            </div>
           </div>
 
           {/* Tags */}
@@ -278,8 +261,9 @@ const BlogDetails: React.FC = () => {
                 Share this article
               </span>
               <SocialShareButtons 
-                url={canonicalUrl}
+                url={liveShare}
                 title={blogPost.title}
+                description={blogPost.excerpt}
               />
             </div>
           </div>
@@ -320,13 +304,12 @@ const BlogDetails: React.FC = () => {
               <div className="flex-1">
                 <h3 className="text-xl font-bold mb-2">About {blogPost.author.name}</h3>
                 <p className={`${theme === 'dark' ? 'text-gray-300' : 'text-gray-700'} mb-4`}>
-                  Full Stack Developer specializing in React, TypeScript, and modern web technologies. 
-                  Passionate about creating scalable applications and sharing knowledge with the developer community.
+                  Full-stack product engineer working between the UK and Bangladesh. React, TypeScript, and practical AI intake tools.
                 </p>
-                <div className="flex space-x-4">
-                  <a href="#" className="text-blue-600 hover:text-blue-700">Follow on Twitter</a>
-                  <a href="#" className="text-blue-600 hover:text-blue-700">Connect on LinkedIn</a>
-                  <a href="#" className="text-blue-600 hover:text-blue-700">GitHub Profile</a>
+                <div className="flex flex-wrap gap-4">
+                  {xHref && <a href={xHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700">X</a>}
+                  {linkedinHref && <a href={linkedinHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700">LinkedIn</a>}
+                  {githubHref && <a href={githubHref} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:text-blue-700">GitHub</a>}
                 </div>
               </div>
             </div>
@@ -386,22 +369,17 @@ const BlogDetails: React.FC = () => {
             </div>
           </nav>
 
-          {/* Newsletter Signup */}
           <div className={`max-w-4xl mx-auto mt-16 p-8 rounded-2xl text-center ${theme === 'dark' ? 'bg-blue-900' : 'bg-blue-50'}`}>
-            <h3 className="text-2xl font-bold mb-4">Stay Updated</h3>
+            <h3 className="text-2xl font-bold mb-4">Follow in a reader</h3>
             <p className={`mb-6 ${theme === 'dark' ? 'text-blue-200' : 'text-blue-800'}`}>
-              Get the latest posts and insights delivered directly to your inbox.
+              This site does not run a newsletter. Subscribe via RSS or ask the on-page guide about published posts.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="flex-1 px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-              />
-              <button className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
-                Subscribe
-              </button>
-            </div>
+            <a
+              href="/rss.xml"
+              className="inline-flex px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              RSS feed
+            </a>
           </div>
         </main>
       </article>

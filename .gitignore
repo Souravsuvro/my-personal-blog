@@ -32,5 +32,4 @@ dist-ssr
 *.sw?
 
 .vercel
-
-.vercel
+.netlify

@@ -72,6 +72,21 @@ function Footer(): ReactElement {
                   AI Desk
                 </Link>
               </li>
+              <li>
+                <Link to="/games" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  Games
+                </Link>
+              </li>
+              <li>
+                <Link to="/resources" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  Resources
+                </Link>
+              </li>
+              <li>
+                <a href="/rss.xml" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  RSS
+                </a>
+              </li>
             </ul>
           </div>
           <div>
