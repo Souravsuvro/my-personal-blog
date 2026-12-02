@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo } from "react";
-import { motion } from "framer-motion";
+import { motion } from "framer-motion"; 
 import About from "../components/About";
 import LatestWorks from "../components/LatestWorks";
 import Contact from "../components/Contact";
