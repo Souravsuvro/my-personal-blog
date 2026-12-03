@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { FaGithub, FaLinkedin, FaTwitter, FaHeart } from "react-icons/fa";
 import { SiUpwork, SiOrcid } from "react-icons/si";
 import { PROFILE_LINKS, LEGAL_NAV, NAV_EXTRA } from "../data/siteLinks";
+import ContentBlocks from "./ContentBlocks";
 
 const iconFor = (id: string) => {
   switch (id) {
@@ -72,6 +73,21 @@ function Footer(): ReactElement {
                   AI Desk
                 </Link>
               </li>
+              <li>
+                <Link to="/games" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  Games
+                </Link>
+              </li>
+              <li>
+                <Link to="/resources" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  Resources
+                </Link>
+              </li>
+              <li>
+                <a href="/rss.xml" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  RSS
+                </a>
+              </li>
             </ul>
           </div>
           <div>
@@ -92,6 +108,7 @@ function Footer(): ReactElement {
             </ul>
           </div>
         </div>
+        <ContentBlocks placement="footer" />
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 text-sm text-slate-500 dark:border-gray-800 dark:text-gray-400 sm:flex-row">
           <span className="inline-flex items-center gap-2">
             Made with <FaHeart className="text-red-500" /> by Sourav Suvra

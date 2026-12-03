@@ -1,26 +1,23 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { FaClock, FaTag, FaImage, FaSpinner, FaFacebook, FaTwitter, FaLinkedin } from "react-icons/fa";
+import { FaImage, FaSpinner } from "react-icons/fa";
 import { useTheme } from '../context/ThemeContext';
 import { BlogPost } from '../data/blogPosts';
 
 interface BlogCardProps {
   post: BlogPost;
-  variant?: 'default' | 'featured';
-  className?: string;
 }
 
-const BlogCard: React.FC<BlogCardProps> = ({ post, variant = "default", className }) => {
+const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
   const { theme } = useTheme();
   const [imageUrl, setImageUrl] = React.useState<string>('');
   const [isLoading, setIsLoading] = React.useState<boolean>(true);
-  const [isHovered, setIsHovered] = React.useState<boolean>(false);
 
   React.useEffect(() => {
     const loadImage = async () => {
       try {
-        const image = typeof post.coverImage === 'function' 
-          ? await post.coverImage() 
+        const image = typeof post.coverImage === 'function'
+          ? await post.coverImage()
           : post.coverImage;
         setImageUrl(image);
         setIsLoading(false);
@@ -31,22 +28,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, variant = "default", classNam
     };
 
     loadImage();
-  }, [post.coverImage]);
-
-  // Social sharing function
-  const shareOnSocial = (platform: 'facebook' | 'twitter' | 'linkedin') => {
-    const baseUrl = window.location.origin;
-    const shareUrl = `${baseUrl}/blog/${post.slug}`;
-    const text = encodeURIComponent(post.title);
-
-    const socialShareUrls = {
-      facebook: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
-      twitter: `https://twitter.com/intent/tweet?url=${shareUrl}&text=${text}`,
-      linkedin: `https://www.linkedin.com/shareArticle?mini=true&url=${shareUrl}&title=${text}`
-    };
-
-    window.open(socialShareUrls[platform], '_blank', 'width=600,height=400');
-  };
+  }, [post]);
 
   const renderImage = () => {
     if (isLoading) {

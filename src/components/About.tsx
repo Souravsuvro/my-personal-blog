@@ -1,5 +1,5 @@
-import React, { FC, useState, JSX } from 'react';
-import { motion, MotionProps } from 'framer-motion';
+import React, { FC, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { 
   FaMountain, 
@@ -171,7 +171,7 @@ const ProfessionalSkillsWidget: FC = () => {
       headerColor="bg-blue-500/10"
     >
       <div className="space-y-6">
-        {professionalSkills.map((skill, index) => (
+        {professionalSkills.map((skill) => (
           <SkillProgress 
             key={skill.name} 
             {...skill} 

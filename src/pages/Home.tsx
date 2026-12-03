@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo } from "react";
+import React from "react";
 import { motion } from "framer-motion"; 
 import About from "../components/About";
 import LatestWorks from "../components/LatestWorks";
@@ -10,6 +10,8 @@ import AiDeskTeaser from "../components/AiDeskTeaser";
 import LatestBlogsSlider from "../components/LatestBlogsSlider";
 import ShareLanding from "../components/ShareLanding";
 import CaseStudyStrip from "../components/CaseStudyStrip";
+import ClientReviews from "../components/ClientReviews";
+import ContentBlocks from "../components/ContentBlocks";
 import { SITE_URL, PROFILE, PROFILE_LINKS } from "../data/siteLinks";
 
 const personSchema = {
@@ -49,24 +51,6 @@ const websiteSchema = {
 const Home: React.FC = () => {
   const { contactRef } = useScroll();
 
-  const renderWithRef = useCallback(
-    (ref: React.RefObject<HTMLDivElement | null>, Component: React.ComponentType) => {
-      const safeRef = useMemo(() => {
-        if (ref.current) {
-          return ref as React.RefObject<HTMLDivElement>;
-        }
-        return { current: null };
-      }, [ref]);
-
-      return (
-        <div ref={safeRef.current ? safeRef : undefined}>
-          <Component />
-        </div>
-      );
-    },
-    [],
-  );
-
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -85,7 +69,11 @@ const Home: React.FC = () => {
       <About />
       <LatestWorks />
       <LatestBlogsSlider />
-      {renderWithRef(contactRef, Contact)}
+      <ClientReviews />
+      <ContentBlocks placement="home" />
+      <div ref={contactRef}>
+        <Contact />
+      </div>
       <ShareLanding />
     </motion.div>
   );

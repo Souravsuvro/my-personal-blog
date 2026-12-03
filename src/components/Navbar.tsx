@@ -11,6 +11,7 @@ const NAV_LINKS: { to: string; label: string; hash?: string }[] = [
   { to: "/templates", label: "Templates" },
   { to: "/games", label: "Games" },
   { to: "/tools", label: "AI Desk" },
+  { to: "/builder", label: "Builder" },
   { to: "/blog", label: "Blog" },
   { to: "/#contact", label: "Contact", hash: "contact" },
 ];

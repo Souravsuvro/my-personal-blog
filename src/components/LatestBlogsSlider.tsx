@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FaClock, FaTag } from 'react-icons/fa';
+import { FaClock } from 'react-icons/fa';
 import { blogPosts, BlogPost } from '../data/blogPosts';
 
 const LatestBlogsSlider: React.FC = () => {
