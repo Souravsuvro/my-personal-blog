@@ -33,7 +33,11 @@ const Pricing: React.FC = () => (
     keywords="web development pricing, fixed fee website, React project cost"
   >
     <p className="text-sm text-slate-500 dark:text-slate-400">
-      Bands are indicative for 2026. Use the AI Desk scope sketch for a starting phase plan, then confirm in writing.
+      Bands are indicative for 2026. Use the{" "}
+      <Link to="/fit" className="font-medium text-indigo-600 underline dark:text-indigo-300">
+        fit sketch
+      </Link>{" "}
+      to see if your weeks match the band, then confirm in writing.
     </p>
     <div className="grid gap-4 sm:grid-cols-2">
       {TIERS.map((t) => (

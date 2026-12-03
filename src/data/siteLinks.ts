@@ -75,6 +75,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
 export const NAV_EXTRA = [
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
+  { to: "/fit", label: "Fit sketch" },
   { to: "/products", label: "Products" },
   { to: "/faq", label: "FAQ" },
 ] as const;

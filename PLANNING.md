@@ -38,6 +38,7 @@ Fiverr profiles with similar names were **not** linked — identity match was am
 | `/services` | Service offerings with outcomes |
 | `/pricing` | Transparent bands + engagement models |
 | `/products` | Digital products / kits |
+| `/fit` | Fit sketch — weeks vs public price bands, phase plan, markdown / WhatsApp export |
 | `/faq` | Common questions (intake, process, IP, payment) |
 | `/privacy` · `/terms` | Legal |
 | `/blog` · `/games` | Content & experiments |
