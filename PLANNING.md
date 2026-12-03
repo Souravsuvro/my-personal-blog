@@ -53,3 +53,5 @@ Fiverr profiles with similar names were **not** linked — identity match was am
 - Paid LLM backends for the public AI Desk.
 - Full multi-user auth or CMS for this repo (keep static + client-side).
 - Linking unverified freelance profiles.
+
+Signed deploy stamp: 2026-12-03. Fit sketch remains at /fit.
