@@ -13,6 +13,9 @@ dist
 dist-ssr
 *.local
 
+# Generated reports
+jscpd-report
+
 # Environment files
 .env
 .env.local

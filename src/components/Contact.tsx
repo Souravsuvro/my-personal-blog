@@ -3,15 +3,12 @@ import { useState } from 'react';
 import { FaLinkedin, FaGithub, FaTwitter, FaInstagram, FaCalendarAlt } from 'react-icons/fa';
 import { MdEmail, MdLocationOn } from 'react-icons/md';
 import emailjs from '@emailjs/browser';
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
-import { useTheme } from '../context/ThemeContext';
+import { toast } from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { PopupButton } from 'react-calendly';
 import { createInquiry, isBackendEnabled } from '../lib/storage';
 
 const Contact: React.FC = () => {
-  const { theme } = useTheme();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
@@ -331,19 +328,6 @@ const Contact: React.FC = () => {
           </motion.div>
         </motion.div>
       </div>
-
-      <ToastContainer 
-        position="bottom-right"
-        autoClose={3000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme={theme === 'light' ? 'light' : 'dark'}
-      />
     </section>
   );
 };
