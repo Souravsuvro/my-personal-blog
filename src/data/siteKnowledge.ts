@@ -9,7 +9,7 @@ LinkedIn: https://www.linkedin.com/in/sourav007/
 X: https://x.com/S_Sarker_Suvro
 Upwork: https://www.upwork.com/freelancers/~01e8a86a48ee1b8c7b
 ORCID: https://orcid.org/0009-0000-5700-5687
-Public site (canonical): https://my-personal-blog-ivory.vercel.app/
+Public site (canonical): https://my-personal-blog-suvra.netlify.app/
 
 Services: product/marketing websites; web applications (auth, dashboards, APIs); AI-assisted product features (intake, on-device helpers); brand systems for the web; UX and technical audits.
 Pricing bands (indicative, 2026): Audit from USD 400; landing/brochure USD 2,000–6,000; product website USD 5,000–12,000; web app v1 from USD 8,000. Fixed fee against written scope is typical. Hourly short fixes via Upwork.

@@ -1,5 +1,11 @@
-/** Verified public profiles for Sourav Sarker Suvra (Souravsuvro). */
-export const SITE_URL = "https://my-personal-blog-ivory.vercel.app";
+/**
+ * Canonical site URL used for SEO (canonical links, OG tags, sitemap, schema).
+ * Netlify is the primary host (it serves the /api functions); set
+ * VITE_SITE_URL at build time on any other host to canonicalize there instead.
+ */
+export const SITE_URL =
+  (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
+  "https://my-personal-blog-suvra.netlify.app";
 
 export const PROFILE = {
   name: "Sourav Sarker Suvra",

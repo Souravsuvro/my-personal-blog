@@ -12,7 +12,8 @@
     "complexity": "eslint . --config eslint.complexity.config.js",
     "test": "vitest run",
     "test:watch": "vitest",
-    "duplicates": "jscpd src"
+    "duplicates": "jscpd src",
+    "maintenance": "node scripts/weekly-maintenance.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

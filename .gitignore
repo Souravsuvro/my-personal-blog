@@ -36,3 +36,6 @@ jscpd-report
 
 .vercel
 .netlify
+
+# Nested clone of this repo (accidental)
+my-personal-blog/
