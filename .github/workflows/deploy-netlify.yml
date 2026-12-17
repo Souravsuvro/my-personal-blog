@@ -9,4 +9,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Netlify production build
-        run: curl -fsS -X POST "${{ secrets.NETLIFY_BUILD_HOOK }}"
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "NETLIFY_BUILD_HOOK secret is not set. Skipping Netlify deploy."
+            echo "Add the build hook secret in repository settings to enable production deploys."
+            echo "Current live site is on Vercel: https://my-personal-blog-ivory.vercel.app"
+            exit 0
+          fi
+          curl -fsS -X POST "$NETLIFY_BUILD_HOOK"
