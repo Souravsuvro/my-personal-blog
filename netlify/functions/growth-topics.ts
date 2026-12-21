@@ -17,18 +17,22 @@ const KEYWORDS = [
   "conversion rate",
 ];
 
-const HN_URL =
-  "https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=40";
-const REDDIT_URLS = [
-  "https://www.reddit.com/r/technology/hot.json?limit=15",
-  "https://www.reddit.com/r/SEO/hot.json?limit=15",
-  "https://www.reddit.com/r/SaaS/hot.json?limit=15",
-  "https://www.reddit.com/r/artificial/hot.json?limit=15",
+const DEVTO_TAGS = [
+  "ai",
+  "artificialintelligence",
+  "webdev",
+  "saas",
+  "seo",
+  "marketing",
+  "ux",
+  "design",
+  "startup",
+  "programming",
 ];
 
 type Topic = {
   title: string;
-  source: "hackernews" | "reddit";
+  source: "hackernews" | "devto";
   url: string;
   score?: number;
   matched_keywords: string[];
@@ -40,57 +44,73 @@ function keywordHits(text: string): string[] {
 }
 
 async function fetchHn(): Promise<Topic[]> {
-  const res = await fetch(HN_URL, {
-    headers: { "User-Agent": "growth-engine/1.0" },
-    signal: AbortSignal.timeout(8000),
-  });
+  const res = await fetch(
+    "https://hn.algolia.com/api/v1/search?tags=story&hitsPerPage=100",
+    {
+      headers: { "User-Agent": "growth-engine/1.0" },
+      signal: AbortSignal.timeout(8000),
+    },
+  );
   if (!res.ok) return [];
   const data = (await res.json()) as {
-    hits?: { title?: string; url?: string; points?: number }[];
+    hits?: { title?: string; url?: string; points?: number; objectID?: string }[];
   };
   return (data.hits ?? [])
     .filter((h) => h.title)
     .map((h) => ({
       title: h.title as string,
       source: "hackernews" as const,
-      url: h.url ?? `https://news.ycombinator.com/item?id=${encodeURIComponent(h.title)}`,
+      url:
+        h.url ??
+        `https://news.ycombinator.com/item?id=${h.objectID ?? encodeURIComponent(h.title)}`,
       score: h.points,
       matched_keywords: keywordHits(h.title as string),
     }));
 }
 
-async function fetchReddit(url: string): Promise<Topic[]> {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "growth-engine/1.0" },
-    signal: AbortSignal.timeout(8000),
-  });
+async function fetchDevTo(tag: string): Promise<Topic[]> {
+  const res = await fetch(
+    `https://dev.to/api/articles?tag=${encodeURIComponent(tag)}&top=7&per_page=10`,
+    {
+      headers: { "User-Agent": "growth-engine/1.0" },
+      signal: AbortSignal.timeout(8000),
+    },
+  );
   if (!res.ok) return [];
   const data = (await res.json()) as {
-    data?: { children?: { data?: { title?: string; permalink?: string; score?: number } }[] };
-  };
-  return (data.data?.children ?? [])
-    .map((c) => c.data)
-    .filter((d): d is NonNullable<typeof d> => Boolean(d?.title))
-    .map((d) => ({
-      title: d.title as string,
-      source: "reddit" as const,
-      url: `https://www.reddit.com${d.permalink}`,
-      score: d.score,
-      matched_keywords: keywordHits(d.title as string),
+    title?: string;
+    url?: string;
+    positive_reactions_count?: number;
+  }[];
+  return (Array.isArray(data) ? data : [])
+    .filter((a) => a.title)
+    .map((a) => ({
+      title: a.title as string,
+      source: "devto" as const,
+      url: a.url ?? "",
+      score: a.positive_reactions_count,
+      matched_keywords: keywordHits(a.title as string),
     }));
 }
 
 export default async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
 
-  const [hn, ...reddit] = await Promise.all([
+  const [hn, ...devto] = await Promise.all([
     fetchHn().catch(() => [] as Topic[]),
-    ...REDDIT_URLS.map((u) => fetchReddit(u).catch(() => [] as Topic[])),
+    ...DEVTO_TAGS.map((t) => fetchDevTo(t).catch(() => [] as Topic[])),
   ]);
 
-  const redditAll = reddit.flat();
-  const all = [...hn, ...redditAll]
-    .filter((t) => t.matched_keywords.length > 0)
+  const devtoAll = devto.flat();
+  const seen = new Set<string>();
+  const all = [...hn, ...devtoAll]
+    .filter((t) => {
+      if (t.matched_keywords.length === 0 || !t.url) return false;
+      const key = t.url;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
     .slice(0, 25);
 
@@ -98,7 +118,7 @@ export default async (req: Request) => {
     {
       topics: all,
       keywords: KEYWORDS,
-      meta: { hn: hn.length, reddit: redditAll.length, matched: all.length },
+      meta: { hn: hn.length, devto: devtoAll.length, matched: all.length },
     },
     { headers: { "Cache-Control": "public, max-age=300" } },
   );

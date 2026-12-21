@@ -193,7 +193,8 @@ const GrowthEngine: React.FC = () => {
     setErr(null);
     try {
       const res = await fetch("/api/growth-topics");
-      const data = (await res.json()) as { topics?: Topic[] };
+      const data = (await res.json()) as { topics?: Topic[]; error?: string };
+      if (!res.ok) throw new Error(data.error ?? "Failed");
       setTopics(data.topics ?? []);
     } catch {
       setErr("Could not load trending topics right now.");
@@ -210,7 +211,7 @@ const GrowthEngine: React.FC = () => {
   return (
     <Card
       title="AI Growth Engine — trending topics"
-      hint="Live topics from Hacker News and Reddit matched to tech, marketing, design and AI keywords. Fuel for content and outreach."
+      hint="Live topics from Hacker News and dev.to matched to tech, marketing, design and AI keywords. Fuel for content and outreach."
     >
       {busy && <p className="text-sm text-slate-500">Scanning Hacker News + Reddit…</p>}
       {err && <p className="text-sm text-red-600 dark:text-red-400">{err}</p>}
