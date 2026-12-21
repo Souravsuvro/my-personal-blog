@@ -4,8 +4,8 @@ import type { Config } from "@netlify/functions";
  * Studio Dashboard records API.
  *
  * Auth: Netlify Identity JWT from the `nf_jwt` cookie (or Authorization header),
- * verified against /.netlify/identity/user. Caller must have the "admin" role
- * in app_metadata.roles.
+ * verified against /.netlify/identity/user. Any authenticated Identity user is
+ * accepted — Identity signup is disabled, so only invited users can sign in.
  *
  * Storage: Supabase `studio_records` table (service role, RLS bypassed — this
  * function is the only access path).
@@ -34,7 +34,7 @@ function getToken(req: Request): string | null {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-async function verifyAdmin(req: Request): Promise<boolean> {
+async function verifyUser(req: Request): Promise<boolean> {
   const token = getToken(req);
   if (!token) return false;
   const origin = new URL(req.url).origin;
@@ -42,12 +42,7 @@ async function verifyAdmin(req: Request): Promise<boolean> {
     const res = await fetch(`${origin}/.netlify/identity/user`, {
       headers: { Authorization: `Bearer ${token}` },
     });
-    if (!res.ok) return false;
-    const user = (await res.json()) as {
-      app_metadata?: { roles?: unknown };
-    };
-    const roles = user.app_metadata?.roles;
-    return Array.isArray(roles) && roles.includes("admin");
+    return res.ok;
   } catch {
     return false;
   }
@@ -132,7 +127,7 @@ async function deleteRecord(entity: string, id: string) {
 export default async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 204 });
 
-  if (!(await verifyAdmin(req))) {
+  if (!(await verifyUser(req))) {
     return json({ error: "Authentication required." }, 401);
   }
 
