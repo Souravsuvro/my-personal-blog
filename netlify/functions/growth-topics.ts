@@ -117,11 +117,7 @@ export default async (req: Request) => {
     .slice(0, 25);
 
   return Response.json(
-    {
-      topics: all,
-      keywords: KEYWORDS,
-      meta: { hn: hn.length, devto: devtoAll.length, matched: all.length },
-    },
+    { topics: all, keywords: KEYWORDS },
     { headers: { "Cache-Control": "public, max-age=300" } },
   );
 };
