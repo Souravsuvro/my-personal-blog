@@ -89,7 +89,9 @@ async function fetchDevTo(tag: string): Promise<Topic[]> {
       source: "devto" as const,
       url: a.url ?? "",
       score: a.positive_reactions_count,
-      matched_keywords: keywordHits(a.title as string),
+      matched_keywords: keywordHits(a.title as string).length
+        ? keywordHits(a.title as string)
+        : [tag],
     }));
 }
 
