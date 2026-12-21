@@ -90,11 +90,20 @@ const Admin: React.FC = () => {
             Products, reviews, clients, content blocks, and orders.
           </p>
         </div>
-        {session && (
-          <button className={btnGhost} onClick={() => void signOut()}>
-            Sign out
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          <a
+            href="/studio/dashboard.html"
+            className="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
+            title="Suvra Studio dashboard"
+          >
+            Studio ↗
+          </a>
+          {session && (
+            <button className={btnGhost} onClick={() => void signOut()}>
+              Sign out
+            </button>
+          )}
+        </div>
       </div>
 
       {!isSupabaseConfigured ? (
