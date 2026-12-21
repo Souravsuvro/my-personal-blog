@@ -19,6 +19,7 @@ const Terms = lazy(() => import("../pages/Terms"));
 const CaseStudy = lazy(() => import("../pages/CaseStudy"));
 const FitPlan = lazy(() => import("../pages/FitPlan"));
 const Resources = lazy(() => import("../pages/Resources"));
+const Growth = lazy(() => import("../pages/Growth"));
 const Admin = lazy(() => import("../pages/Admin"));
 const Builder = lazy(() => import("../pages/Builder"));
 const Checkout = lazy(() => import("../pages/Checkout"));
@@ -41,6 +42,7 @@ const AppRouter: React.FC = () => {
           <Route path="/faq" element={<FAQ />} />
           <Route path="/fit" element={<FitPlan />} />
           <Route path="/resources" element={<Resources />} />
+          <Route path="/growth" element={<Growth />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/builder" element={<Builder />} />
           <Route path="/checkout" element={<Checkout />} />

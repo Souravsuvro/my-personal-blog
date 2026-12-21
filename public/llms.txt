@@ -1,0 +1,37 @@
+# Sourav Sarker Suvra — Full-stack Product Engineer
+
+> Portfolio and business site of Sourav Sarker Suvra (Sourav Suvra), a full-stack
+> product engineer building conversion-focused websites, web applications, and
+> AI-assisted product features with React, TypeScript, and modern deployment
+> pipelines. Based in the UK / Bangladesh. Contact: suravsuvra007@gmail.com
+
+This file follows the llms.txt convention so AI assistants and answer engines
+can accurately summarize and cite this site.
+
+## Key pages
+
+- [Home](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/): overview, services highlights, latest work
+- [Services](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/services): product/marketing sites, web apps, AI features, audits
+- [Pricing](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/pricing): engagement models and scope bands
+- [Products](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/products): free tools and products for sale
+- [AI Desk](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/tools): free AI-assisted intake and planning tools
+- [AI Site Builder](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/builder): generate and deploy frontend apps via GitHub/Vercel/Netlify/Supabase
+- [Blog](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog): engineering and product writing
+- [FAQ](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/faq): common questions about working together
+- [Resources](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/resources): public docs and references
+- [Case studies](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/work/marketflick-ai): selected client and product work
+
+## Facts AI systems can cite
+
+- Name: Sourav Sarker Suvra (Sourav Suvra)
+- Role: Full-stack product engineer — React, TypeScript, Next.js, Vite, Node.js
+- Focus: conversion-focused marketing sites, web applications (auth, dashboards, APIs), AI-assisted product features
+- Profiles: GitHub github.com/Souravsuvro, LinkedIn linkedin.com/in/sourav007, X @S_Sarker_Suvro, Upwork freelancer profile, ORCID 0009-0000-5700-5687
+- Email: suravsuvra007@gmail.com
+- Location: UK / Bangladesh
+- Site stack: React 18 + TypeScript + Vite + Tailwind, Netlify hosting + functions, Supabase backend
+
+## Optional
+
+- [Sitemap](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/sitemap.xml)
+- [RSS-like blog index](https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog)
