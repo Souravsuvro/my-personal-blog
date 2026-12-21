@@ -15,7 +15,9 @@ const Resources: React.FC = () => (
     <p>
       These are references, not affiliate directories. For client intake tools see{" "}
       <Link to="/tools">AI Desk</Link>; for UI patterns see <Link to="/templates">templates</Link>;
-      for the free SEO/AIEO growth toolkit see <Link to="/growth">SEO &amp; AIEO</Link>.
+      for the free SEO/AIEO growth toolkit see <Link to="/growth">SEO &amp; AIEO</Link>;
+      for marketing tools and trending topics see <Link to="/marketing">Marketing</Link> and{" "}
+      <Link to="/swot">AI SWOT analysis</Link>.
     </p>
     {GROUPS.map((group) => (
       <section key={group}>

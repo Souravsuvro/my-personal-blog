@@ -153,3 +153,99 @@ create trigger products_touch before update on public.products
 drop trigger if exists content_touch on public.content_blocks;
 create trigger content_touch before update on public.content_blocks
   for each row execute function public.touch_updated_at();
+
+-- ============================================================
+-- Growth features: blog CMS, backlinks, SWOT analyses, leads
+-- ============================================================
+
+create table if not exists public.blog_posts (
+  id uuid primary key default gen_random_uuid(),
+  title text not null,
+  slug text not null unique,
+  excerpt text not null default '',
+  content_html text not null default '',
+  cover_image text,
+  categories text[] not null default '{}',
+  tags text[] not null default '{}',
+  status text not null default 'draft' check (status in ('draft','approved','published','archived')),
+  read_time integer not null default 5,
+  published_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.backlinks (
+  id uuid primary key default gen_random_uuid(),
+  domain text not null,
+  page_url text,
+  anchor_text text,
+  target_url text not null,
+  status text not null default 'prospect' check (status in ('prospect','contacted','negotiating','live','lost')),
+  domain_rating integer,
+  contact_email text,
+  contact_name text,
+  notes text not null default '',
+  last_contact_at timestamptz,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.swot_analyses (
+  id uuid primary key default gen_random_uuid(),
+  business_name text not null,
+  business_type text not null default '',
+  description text not null default '',
+  location text not null default '',
+  stage text not null default '',
+  goals text not null default '',
+  result jsonb not null default '{}'::jsonb,
+  contact_email text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.growth_leads (
+  id uuid primary key default gen_random_uuid(),
+  email text not null,
+  source text not null default '',
+  payload jsonb not null default '{}'::jsonb,
+  created_at timestamptz not null default now()
+);
+
+alter table public.blog_posts enable row level security;
+alter table public.backlinks enable row level security;
+alter table public.swot_analyses enable row level security;
+alter table public.growth_leads enable row level security;
+
+-- Public reads: only published posts
+drop policy if exists "public read published posts" on public.blog_posts;
+create policy "public read published posts" on public.blog_posts
+  for select using (status = 'published');
+
+-- Public inserts: swot analyses (anonymous tool) and growth leads
+drop policy if exists "public inserts swot_analyses" on public.swot_analyses;
+create policy "public inserts swot_analyses" on public.swot_analyses
+  for insert with check (true);
+drop policy if exists "public inserts growth_leads" on public.growth_leads;
+create policy "public inserts growth_leads" on public.growth_leads
+  for insert with check (true);
+
+-- Admins: full access to all four tables
+do $$
+declare t text;
+begin
+  foreach t in array array['blog_posts','backlinks','swot_analyses','growth_leads']
+  loop
+    execute format('drop policy if exists %I on public.%I', 'admin all ' || t, t);
+    execute format(
+      'create policy %I on public.%I for all using (public.is_admin()) with check (public.is_admin())',
+      'admin all ' || t, t
+    );
+  end loop;
+end $$;
+
+drop trigger if exists blog_posts_touch on public.blog_posts;
+create trigger blog_posts_touch before update on public.blog_posts
+  for each row execute function public.touch_updated_at();
+drop trigger if exists backlinks_touch on public.backlinks;
+create trigger backlinks_touch before update on public.backlinks
+  for each row execute function public.touch_updated_at();

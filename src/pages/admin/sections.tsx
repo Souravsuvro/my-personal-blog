@@ -21,7 +21,7 @@ import {
 
 type CrudProps = { onMessage: (msg: string | null) => void };
 
-function useTable<T extends { id: string }>(table: string) {
+export function useTable<T extends { id: string }>(table: string) {
   const [rows, setRows] = useState<T[]>([]);
   const [loading, setLoading] = useState(true);
   const reload = useCallback(async () => {
@@ -40,7 +40,7 @@ function useTable<T extends { id: string }>(table: string) {
   return { rows, loading, reload, setRows };
 }
 
-async function saveRow(
+export async function saveRow(
   table: string,
   row: Record<string, unknown>,
 ): Promise<string | null> {
@@ -56,16 +56,16 @@ async function saveRow(
   return error ? error.message : null;
 }
 
-async function deleteRow(table: string, id: string): Promise<string | null> {
+export async function deleteRow(table: string, id: string): Promise<string | null> {
   const sb = getSupabase();
   if (!sb) return "Supabase is not configured.";
   const { error } = await sb.from(table).delete().eq("id", id);
   return error ? error.message : null;
 }
 
-const thCls =
+export const thCls =
   "px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400";
-const tdCls = "px-3 py-2 text-sm text-slate-700 dark:text-slate-200";
+export const tdCls = "px-3 py-2 text-sm text-slate-700 dark:text-slate-200";
 
 /* ---------------- Products ---------------- */
 

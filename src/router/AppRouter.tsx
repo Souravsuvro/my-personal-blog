@@ -21,6 +21,8 @@ const FitPlan = lazy(() => import("../pages/FitPlan"));
 const Resources = lazy(() => import("../pages/Resources"));
 const Growth = lazy(() => import("../pages/Growth"));
 const SeoTools = lazy(() => import("../pages/SeoTools"));
+const Swot = lazy(() => import("../pages/Swot"));
+const Marketing = lazy(() => import("../pages/Marketing"));
 const Admin = lazy(() => import("../pages/Admin"));
 const Builder = lazy(() => import("../pages/Builder"));
 const Checkout = lazy(() => import("../pages/Checkout"));
@@ -45,6 +47,8 @@ const AppRouter: React.FC = () => {
           <Route path="/resources" element={<Resources />} />
           <Route path="/growth" element={<Growth />} />
           <Route path="/seo-tools" element={<SeoTools />} />
+          <Route path="/swot" element={<Swot />} />
+          <Route path="/marketing" element={<Marketing />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/builder" element={<Builder />} />
           <Route path="/checkout" element={<Checkout />} />

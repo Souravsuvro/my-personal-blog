@@ -145,6 +145,12 @@ const Growth: React.FC = () => (
       </a>{" "}
       — meta tags, schema, llms.txt, robots.txt, all in your browser.
     </p>
+    <p>
+      More free tools: <a href="/swot" className="font-medium text-indigo-600 dark:text-indigo-300">AI SWOT &amp; gap analysis</a>{" "}
+      for any business, and the{" "}
+      <a href="/marketing" className="font-medium text-indigo-600 dark:text-indigo-300">marketing toolkit</a>{" "}
+      with UTM builder, bio generator, outreach emails and the AI Growth Engine's live trending topics.
+    </p>
 
     <section>
       <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Free SEO tools</h2>

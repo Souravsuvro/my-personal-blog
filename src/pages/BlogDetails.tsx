@@ -3,8 +3,9 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { FaClock, FaCalendar, FaTag, FaArrowLeft } from 'react-icons/fa';
 import { useTheme } from '../context/ThemeContext';
-import { getBlogBySlug, blogPosts } from '../data/blogPosts';
+import { getBlogBySlug } from '../data/blogPosts';
 import { getBlogContent } from '../data/blogContent';
+import { cmsToStaticPost, useCmsPostBySlug, useMergedBlogPosts } from '../lib/cmsBlog';
 import SocialShareButtons from '../components/SocialShareButtons';
 import { StructuredData } from '../components/StructuredData';
 import SEO from '../components/SEO';
@@ -17,8 +18,12 @@ const BlogDetails: React.FC = () => {
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [readingProgress, setReadingProgress] = useState(0);
 
-  const blogPost = slug ? getBlogBySlug(slug) : undefined;
+  const allPosts = useMergedBlogPosts();
+  const { post: cmsPost, checked: cmsChecked } = useCmsPostBySlug(slug);
+  const staticPost = slug ? getBlogBySlug(slug) : undefined;
+  const blogPost = staticPost ?? (cmsPost ? cmsToStaticPost(cmsPost) : undefined);
   const blogContent = slug ? getBlogContent(slug) : undefined;
+  const articleHtml = blogContent?.content ?? cmsPost?.content_html ?? null;
 
   // Reading progress tracking
   useEffect(() => {
@@ -62,17 +67,24 @@ const BlogDetails: React.FC = () => {
   }
 
   if (!blogPost) {
+    if (!cmsChecked) {
+      return (
+        <div className={`min-h-screen pt-16 flex items-center justify-center ${theme === 'dark' ? 'bg-gray-900 text-white' : 'bg-white text-gray-900'}`}>
+          <p className="text-lg">Loading…</p>
+        </div>
+      );
+    }
     return <Navigate to="/404" replace />;
   }
 
   // Get related posts
-  const currentIndex = blogPosts.findIndex(post => post.slug === slug);
-  const relatedPosts = blogPosts
+  const currentIndex = allPosts.findIndex(post => post.slug === slug);
+  const relatedPosts = allPosts
     .filter(post => post.slug !== slug && post.categories.some(cat => blogPost.categories.includes(cat)))
     .slice(0, 3);
 
-  const previousPost = currentIndex > 0 ? blogPosts[currentIndex - 1] : null;
-  const nextPost = currentIndex < blogPosts.length - 1 ? blogPosts[currentIndex + 1] : null;
+  const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
+  const nextPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
 
   const canonicalUrl = `${SITE_URL}/blog/${slug}`;
   const ogImageUrl = imageUrl
@@ -112,7 +124,7 @@ const BlogDetails: React.FC = () => {
     },
     "keywords": blogPost.tags.join(", "),
     "articleSection": blogPost.categories[0],
-    "wordCount": blogContent?.content ? blogContent.content.split(' ').length : 1000,
+    "wordCount": articleHtml ? articleHtml.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length : 1000,
     "timeRequired": `PT${blogPost.readTime}M`
   };
 
@@ -278,8 +290,8 @@ const BlogDetails: React.FC = () => {
         {/* Article Content */}
         <main className="container mx-auto px-4">
           <div className={`prose prose-lg lg:prose-xl max-w-4xl mx-auto ${theme === 'dark' ? 'prose-invert' : ''} prose-headings:font-bold prose-h2:text-2xl prose-h3:text-xl prose-p:leading-relaxed prose-li:leading-relaxed`}>
-            {blogContent ? (
-              <div dangerouslySetInnerHTML={{ __html: blogContent.content }} />
+            {articleHtml ? (
+              <div dangerouslySetInnerHTML={{ __html: articleHtml }} />
             ) : (
               <div className="text-center py-16">
                 <h2 className="text-2xl font-bold mb-4">Blog Post Not Found</h2>

@@ -73,6 +73,62 @@ export interface Order {
   created_at: string;
 }
 
+export type BlogPostStatus = "draft" | "approved" | "published" | "archived";
+export type BacklinkStatus = "prospect" | "contacted" | "negotiating" | "live" | "lost";
+
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content_html: string;
+  cover_image: string | null;
+  categories: string[];
+  tags: string[];
+  status: BlogPostStatus;
+  read_time: number;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface Backlink {
+  id: string;
+  domain: string;
+  page_url: string | null;
+  anchor_text: string | null;
+  target_url: string;
+  status: BacklinkStatus;
+  domain_rating: number | null;
+  contact_email: string | null;
+  contact_name: string | null;
+  notes: string;
+  last_contact_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface SwotAnalysis {
+  id: string;
+  business_name: string;
+  business_type: string;
+  description: string;
+  location: string;
+  stage: string;
+  goals: string;
+  result: Record<string, unknown>;
+  contact_email: string | null;
+  created_at: string;
+}
+
+export interface GrowthLead {
+  id: string;
+  email: string;
+  source: string;
+  payload: Record<string, unknown>;
+  created_at: string;
+}
+
 export function formatPrice(cents: number, currency = "USD"): string {
   if (cents === 0) return "Free";
   try {

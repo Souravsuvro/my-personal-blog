@@ -2,22 +2,23 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
-import { blogPosts } from '../data/blogPosts';
+import { useMergedBlogPosts } from '../lib/cmsBlog';
 import BlogCard from '../components/BlogCard';
 import SEO from '../components/SEO';
 import { SITE_URL } from '../data/siteLinks';
 
 const Blog: React.FC = () => {
   const { theme } = useTheme();
+  const posts = useMergedBlogPosts();
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [filteredPosts, setFilteredPosts] = useState(blogPosts);
+  const [filteredPosts, setFilteredPosts] = useState(posts);
 
   // Get unique categories
-  const categories = ['All', ...Array.from(new Set(blogPosts.flatMap(post => post.categories)))];
+  const categories = ['All', ...Array.from(new Set(posts.flatMap(post => post.categories)))];
 
   useEffect(() => {
-    let filtered = blogPosts;
+    let filtered = posts;
 
     // Filter by search term
     if (searchTerm) {
@@ -34,7 +35,7 @@ const Blog: React.FC = () => {
     }
 
     setFilteredPosts(filtered);
-  }, [searchTerm, selectedCategory]);
+  }, [searchTerm, selectedCategory, posts]);
 
   // Schema markup for blog listing page
   const blogSchema = {
@@ -53,7 +54,7 @@ const Blog: React.FC = () => {
       "name": "Sourav Suvra",
       "url": SITE_URL
     },
-    "blogPost": blogPosts.map(post => ({
+    "blogPost": posts.map(post => ({
       "@type": "BlogPosting",
       "headline": post.title,
       "description": post.excerpt,
@@ -176,7 +177,7 @@ const Blog: React.FC = () => {
           {/* Pagination Note */}
           <footer className="text-center mt-12">
             <p className={`text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
-              Page 1 of 1 • Showing {filteredPosts.length} of {blogPosts.length} articles
+              Page 1 of 1 • Showing {filteredPosts.length} of {posts.length} articles
             </p>
           </footer>
         </div>

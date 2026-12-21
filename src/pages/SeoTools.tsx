@@ -486,6 +486,176 @@ const AieoChecker: React.FC = () => {
   );
 };
 
+/* ---------- 6. AEO content brief generator ---------- */
+
+type Brief = {
+  titleOptions?: string[];
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  outline?: string[];
+  faqs?: { q: string; a: string }[];
+  keyFacts?: string[];
+  schemaDraft?: string;
+  aipNotes?: string;
+};
+
+const BriefGenerator: React.FC = () => {
+  const [topic, setTopic] = useState("");
+  const [audience, setAudience] = useState("");
+  const [goal, setGoal] = useState("inform and rank");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [brief, setBrief] = useState<Brief | null>(null);
+
+  const generate = async () => {
+    if (!topic.trim()) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/content-brief", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ topic, audience, goal }),
+      });
+      const data = (await res.json()) as { brief?: Brief; error?: string };
+      if (!res.ok || !data.brief) throw new Error(data.error ?? "Generation failed");
+      setBrief(data.brief);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Generation failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Card
+      title="AEO content brief generator"
+      hint="Topic in → titles, keywords, outline, FAQs, key facts, and FAQPage schema out. Optimized for Google + AI answer engines."
+    >
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="sm:col-span-3">
+          <Field label="Topic or working title">
+            <input
+              className={inputCls}
+              placeholder="e.g. How to reduce cart abandonment for Shopify stores"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+            />
+          </Field>
+        </div>
+        <Field label="Audience (optional)">
+          <input
+            className={inputCls}
+            placeholder="e.g. indie e-commerce founders"
+            value={audience}
+            onChange={(e) => setAudience(e.target.value)}
+          />
+        </Field>
+        <Field label="Goal (optional)">
+          <input
+            className={inputCls}
+            placeholder="e.g. generate leads, rank for X"
+            value={goal}
+            onChange={(e) => setGoal(e.target.value)}
+          />
+        </Field>
+        <div className="flex items-end">
+          <button
+            type="button"
+            onClick={() => void generate()}
+            disabled={busy || !topic.trim()}
+            className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50"
+          >
+            {busy ? "Generating…" : "Generate brief"}
+          </button>
+        </div>
+      </div>
+      {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {brief && (
+        <div className="mt-5 space-y-4 border-t border-slate-200 pt-4 dark:border-white/10">
+          {brief.titleOptions && brief.titleOptions.length > 0 && (
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Title options
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                {brief.titleOptions.map((t, i) => (
+                  <li key={i}>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {(brief.primaryKeyword || (brief.secondaryKeywords ?? []).length > 0) && (
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Keywords
+              </p>
+              <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">
+                <strong>Primary:</strong> {brief.primaryKeyword}
+                {brief.secondaryKeywords?.length ? (
+                  <>
+                    {" "}
+                    <strong>Secondary:</strong> {brief.secondaryKeywords.join(", ")}
+                  </>
+                ) : null}
+              </p>
+            </div>
+          )}
+          {brief.outline && brief.outline.length > 0 && (
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Outline
+              </p>
+              <ol className="mt-1 list-decimal space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                {brief.outline.map((s, i) => (
+                  <li key={i}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {brief.faqs && brief.faqs.length > 0 && (
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Suggested FAQs (AEO-ready)
+              </p>
+              <div className="mt-1 space-y-2">
+                {brief.faqs.map((f, i) => (
+                  <details key={i} className="rounded-lg border border-slate-200 px-3 py-2 dark:border-white/10">
+                    <summary className="cursor-pointer text-sm font-medium text-slate-800 dark:text-slate-100">
+                      {f.q}
+                    </summary>
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          )}
+          {brief.keyFacts && brief.keyFacts.length > 0 && (
+            <div>
+              <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                Key citable facts
+              </p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-200">
+                {brief.keyFacts.map((f, i) => (
+                  <li key={i}>{f}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {brief.schemaDraft && (
+            <CodeOut code={brief.schemaDraft} label="FAQPage JSON-LD" />
+          )}
+          {brief.aipNotes && (
+            <p className="text-sm text-slate-600 dark:text-slate-300">
+              <strong>AIEO notes:</strong> {brief.aipNotes}
+            </p>
+          )}
+        </div>
+      )}
+    </Card>
+  );
+};
+
 /* ---------- page ---------- */
 
 const SeoTools: React.FC = () => (
@@ -511,6 +681,7 @@ const SeoTools: React.FC = () => (
       <SchemaGenerator />
       <LlmsGenerator />
       <RobotsGenerator />
+      <BriefGenerator />
       <AieoChecker />
     </div>
   </ContentPage>

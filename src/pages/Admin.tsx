@@ -9,15 +9,34 @@ import {
   AdminProducts,
   AdminReviews,
 } from "./admin/sections";
+import {
+  AdminBacklinks,
+  AdminBlogPosts,
+  AdminLeads,
+  AdminSwot,
+} from "./admin/extra";
 import { btnGhost, btnPrimary, cardCls, inputCls } from "./admin/ui";
 
-type Tab = "products" | "reviews" | "clients" | "content" | "orders";
+type Tab =
+  | "products"
+  | "reviews"
+  | "clients"
+  | "content"
+  | "orders"
+  | "blog"
+  | "backlinks"
+  | "swot"
+  | "leads";
 
 const TABS: { id: Tab; label: string }[] = [
   { id: "products", label: "Products" },
   { id: "reviews", label: "Reviews" },
   { id: "clients", label: "Clients" },
   { id: "content", label: "Content" },
+  { id: "blog", label: "Blog" },
+  { id: "backlinks", label: "Backlinks" },
+  { id: "swot", label: "SWOT" },
+  { id: "leads", label: "Leads" },
   { id: "orders", label: "Orders" },
 ];
 
@@ -180,6 +199,10 @@ const Admin: React.FC = () => {
           {tab === "reviews" && <AdminReviews onMessage={setMessage} />}
           {tab === "clients" && <AdminClients onMessage={setMessage} />}
           {tab === "content" && <AdminContent onMessage={setMessage} />}
+          {tab === "blog" && <AdminBlogPosts onMessage={setMessage} />}
+          {tab === "backlinks" && <AdminBacklinks onMessage={setMessage} />}
+          {tab === "swot" && <AdminSwot onMessage={setMessage} />}
+          {tab === "leads" && <AdminLeads onMessage={setMessage} />}
           {tab === "orders" && <AdminOrders onMessage={setMessage} />}
         </>
       )}

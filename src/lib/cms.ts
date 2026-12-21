@@ -1,10 +1,14 @@
 import { getSupabase, isSupabaseConfigured } from "./supabase";
 import type {
+  Backlink,
+  BlogPost,
   Client,
   ContentBlock,
+  GrowthLead,
   Order,
   Product,
   Review,
+  SwotAnalysis,
 } from "./cms-types";
 
 /**
@@ -119,5 +123,37 @@ export async function recordOrder(input: {
   return { ok: true };
 }
 
+/** Published CMS blog posts — public reads are RLS-limited to status='published'. */
+export async function listPublishedBlogPosts(): Promise<BlogPost[]> {
+  const sb = getSupabase();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from("blog_posts")
+    .select("*")
+    .eq("status", "published")
+    .order("published_at", { ascending: false });
+  if (error) {
+    console.warn("cms: listPublishedBlogPosts", error.message);
+    return [];
+  }
+  return (data as BlogPost[]) ?? [];
+}
+
+export async function getPublishedBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+  const sb = getSupabase();
+  if (!sb) return null;
+  const { data, error } = await sb
+    .from("blog_posts")
+    .select("*")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error) {
+    console.warn("cms: getPublishedBlogPostBySlug", error.message);
+    return null;
+  }
+  return (data as BlogPost) ?? null;
+}
+
 export { isSupabaseConfigured };
-export type { Order };
+export type { Backlink, BlogPost, GrowthLead, Order, SwotAnalysis };
