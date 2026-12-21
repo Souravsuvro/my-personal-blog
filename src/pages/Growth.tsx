@@ -139,7 +139,11 @@ const Growth: React.FC = () => (
       This is the working toolkit behind this site's own growth setup — every item is free and
       verified. SEO gets you ranked; <strong>AIEO</strong> (AI Engine Optimization) gets you{" "}
       <em>cited</em> when someone asks ChatGPT, Claude, Gemini, or Perplexity a question your
-      work answers.
+      work answers. Want to generate the files yourself? Try the{" "}
+      <a href="/seo-tools" className="font-medium text-indigo-600 dark:text-indigo-300">
+        free SEO &amp; AIEO tools
+      </a>{" "}
+      — meta tags, schema, llms.txt, robots.txt, all in your browser.
     </p>
 
     <section>
