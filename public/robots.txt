@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-personal-blog-suvra.netlify.app/sitemap.xml
+Sitemap: https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/sitemap.xml

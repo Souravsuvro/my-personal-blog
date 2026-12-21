@@ -5,7 +5,7 @@
  */
 export const SITE_URL =
   (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
-  "https://my-personal-blog-suvra.netlify.app";
+  "https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app";
 
 export const PROFILE = {
   name: "Sourav Sarker Suvra",

@@ -17,7 +17,7 @@ import { dirname, join } from "node:path";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 const HOSTS = [
-  "https://my-personal-blog-suvra.netlify.app",
+  "https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app",
   "https://my-personal-blog-ivory.vercel.app",
 ];
 

@@ -152,7 +152,8 @@ export default async (req: Request) => {
     const files = sanitizeFiles(parsed, withBackend);
     if (!files) return json({ error: "Model output failed validation" }, 502);
     return json({ files });
-  } catch {
+  } catch (err) {
+    console.error("generate-app AI error:", err);
     return json({ error: "AI gateway unavailable" }, 503);
   }
 };

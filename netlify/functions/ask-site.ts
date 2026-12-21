@@ -58,7 +58,8 @@ export default async (req: Request) => {
       return json({ error: "Empty model response" }, 502);
     }
     return json({ answer });
-  } catch {
+  } catch (err) {
+    console.error("ask-site AI error:", err);
     return json({ error: "AI gateway unavailable" }, 503);
   }
 };

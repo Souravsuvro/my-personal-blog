@@ -56,7 +56,8 @@ export default async (req: Request) => {
     const html = extractHtml(completion.choices[0]?.message?.content ?? "");
     if (!html.includes("<")) return json({ error: "Model returned no usable HTML" }, 502);
     return json({ html });
-  } catch {
+  } catch (err) {
+    console.error("generate-site AI error:", err);
     return json({ error: "AI gateway unavailable" }, 503);
   }
 };
