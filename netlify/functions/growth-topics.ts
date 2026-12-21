@@ -88,13 +88,18 @@ export default async (req: Request) => {
     ...REDDIT_URLS.map((u) => fetchReddit(u).catch(() => [] as Topic[])),
   ]);
 
-  const all = [...hn, ...reddit.flat()]
+  const redditAll = reddit.flat();
+  const all = [...hn, ...redditAll]
     .filter((t) => t.matched_keywords.length > 0)
     .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
     .slice(0, 25);
 
   return Response.json(
-    { topics: all, keywords: KEYWORDS },
+    {
+      topics: all,
+      keywords: KEYWORDS,
+      meta: { hn: hn.length, reddit: redditAll.length, matched: all.length },
+    },
     { headers: { "Cache-Control": "public, max-age=300" } },
   );
 };
