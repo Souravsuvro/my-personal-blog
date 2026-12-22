@@ -22,7 +22,7 @@ const CodeOut: React.FC<{ code: string; label?: string }> = ({ code, label }) =>
     <div>
       {label && <p className="mb-1 text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p>}
       <div className="relative">
-        <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 text-xs leading-relaxed text-slate-100 dark:bg-black">
+        <pre className="overflow-x-auto rounded-xl bg-slate-900 p-4 pr-20 text-xs leading-relaxed text-slate-100 dark:bg-black">
           {code}
         </pre>
         <button

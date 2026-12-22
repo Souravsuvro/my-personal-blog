@@ -507,10 +507,10 @@ const BrainGames: React.FC = () => {
 
         {gameOver && (
           <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/95 p-4">
-            <div className="w-full max-w-lg rounded-3xl border border-indigo-500/40 bg-gray-900 p-10 text-center">
+            <div className="w-full max-w-lg rounded-3xl border border-indigo-500/40 bg-gray-900 p-6 text-center sm:p-10">
               <h2 className="mb-4 text-4xl font-bold">Result</h2>
-              <div className="mb-8 font-mono text-7xl text-indigo-400">{currentScore}</div>
-              <div className="mb-10 flex justify-center gap-4">
+              <div className="mb-4 font-mono text-6xl text-indigo-400 sm:text-7xl">{currentScore}</div>
+              <div className="mb-8 flex flex-wrap justify-center gap-3 sm:gap-4">
                 <TwitterShareButton url={shareUrl} title={shareTitle}>
                   <TwitterIcon size={48} round />
                 </TwitterShareButton>

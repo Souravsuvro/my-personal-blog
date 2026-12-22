@@ -609,7 +609,7 @@ function Output({
       {empty && emptyHint ? (
         <p className={mutedClass}>{emptyHint}</p>
       ) : (
-        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100">{body}</pre>
+        <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100">{body}</pre>
       )}
     </div>
   );

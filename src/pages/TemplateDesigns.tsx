@@ -417,7 +417,7 @@ ${blocks
               max={100}
               value={maxPrice}
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="w-28"
+              className="w-28 accent-indigo-600"
             />
           </label>
         </div>
@@ -505,30 +505,41 @@ ${blocks
 
             <div className="space-y-4">
               <div className="flex flex-wrap gap-2">
-                {blocks.map((b) => (
-                  <div
-                    key={b.id}
-                    draggable
-                    onDragStart={() => setDragId(b.id)}
-                    onDragOver={(e) => e.preventDefault()}
-                    onDrop={() => {
-                      if (!dragId || dragId === b.id) return;
-                      const from = blocks.findIndex((x) => x.id === dragId);
-                      const to = blocks.findIndex((x) => x.id === b.id);
-                      if (from < 0 || to < 0) return;
-                      const next = [...blocks];
-                      const [item] = next.splice(from, 1);
-                      next.splice(to, 0, item);
-                      commit(next);
-                      setDragId(null);
-                    }}
-                    className="flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm dark:border-gray-700 dark:bg-gray-900"
-                  >
-                    <span className="cursor-grab text-slate-400">⋮⋮</span>
-                    {b.label}
-                    <button type="button" onClick={() => commit(blocks.filter((x) => x.id !== b.id))} className="text-slate-400 hover:text-red-500">×</button>
-                  </div>
-                ))}
+                {blocks.map((b, bi) => {
+                  const move = (dir: -1 | 1) => {
+                    const to = bi + dir;
+                    if (to < 0 || to >= blocks.length) return;
+                    const next = [...blocks];
+                    [next[bi], next[to]] = [next[to], next[bi]];
+                    commit(next);
+                  };
+                  return (
+                    <div
+                      key={b.id}
+                      draggable
+                      onDragStart={() => setDragId(b.id)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => {
+                        if (!dragId || dragId === b.id) return;
+                        const from = blocks.findIndex((x) => x.id === dragId);
+                        const to = blocks.findIndex((x) => x.id === b.id);
+                        if (from < 0 || to < 0) return;
+                        const next = [...blocks];
+                        const [item] = next.splice(from, 1);
+                        next.splice(to, 0, item);
+                        commit(next);
+                        setDragId(null);
+                      }}
+                      className="flex items-center gap-1 rounded-full border border-slate-200 bg-white py-1 pl-3 pr-1 text-sm dark:border-gray-700 dark:bg-gray-900"
+                    >
+                      <span className="cursor-grab text-slate-400" aria-hidden="true">⋮⋮</span>
+                      {b.label}
+                      <button type="button" onClick={() => move(-1)} disabled={bi === 0} className="rounded-full px-1.5 py-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-gray-800" aria-label={`Move ${b.label} earlier`}>←</button>
+                      <button type="button" onClick={() => move(1)} disabled={bi === blocks.length - 1} className="rounded-full px-1.5 py-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 disabled:opacity-30 dark:hover:bg-gray-800" aria-label={`Move ${b.label} later`}>→</button>
+                      <button type="button" onClick={() => commit(blocks.filter((x) => x.id !== b.id))} className="rounded-full px-1.5 py-0.5 text-slate-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/40" aria-label={`Remove ${b.label}`}>×</button>
+                    </div>
+                  );
+                })}
               </div>
 
               <div className={`mx-auto overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-lg dark:border-gray-800 ${previewMode === "mobile" ? "max-w-sm" : "w-full"}`}>

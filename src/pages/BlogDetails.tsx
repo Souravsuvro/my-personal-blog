@@ -23,9 +23,10 @@ const BlogDetails: React.FC = () => {
   const staticPost = slug ? getBlogBySlug(slug) : undefined;
   const blogPost = staticPost ?? (cmsPost ? cmsToStaticPost(cmsPost) : undefined);
   const blogContent = slug ? getBlogContent(slug) : undefined;
-  const articleHtml =
-    blogContent?.content ??
-    (cmsPost?.content_html.replace(/<h1[^>]*>[\s\S]*?<\/h1>\s*/i, "") ?? null);
+  const rawArticleHtml = blogContent?.content ?? cmsPost?.content_html ?? null;
+  const articleHtml = rawArticleHtml
+    ? rawArticleHtml.replace(/^\s*<h1[^>]*>[\s\S]*?<\/h1>\s*/i, "")
+    : null;
 
   // Reading progress tracking
   useEffect(() => {
@@ -173,7 +174,7 @@ const BlogDetails: React.FC = () => {
               Blog
             </Link>
             <span className="text-gray-400">/</span>
-            <span className={`${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>
+            <span className="min-w-0 max-w-[45vw] truncate sm:max-w-md">
               {blogPost.title}
             </span>
           </div>
@@ -221,7 +222,7 @@ const BlogDetails: React.FC = () => {
 
           {/* Article Meta */}
           <div className="flex flex-wrap items-center justify-between gap-6 mb-8">
-            <div className="flex items-center space-x-6">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <div className="flex items-center space-x-3">
                 <img
                   src={blogPost.author.avatar}
@@ -241,7 +242,7 @@ const BlogDetails: React.FC = () => {
                 </div>
               </div>
               
-              <div className={`flex items-center space-x-4 text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
+              <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-sm ${theme === 'dark' ? 'text-gray-400' : 'text-gray-600'}`}>
                 <div className="flex items-center space-x-1">
                   <FaCalendar />
                   <time dateTime={blogPost.publishedDate}>
@@ -310,8 +311,8 @@ const BlogDetails: React.FC = () => {
           </div>
 
           {/* Author Bio */}
-          <div className={`max-w-4xl mx-auto mt-16 p-8 rounded-2xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-50'}`}>
-            <div className="flex items-start space-x-4">
+          <div className={`max-w-4xl mx-auto mt-16 p-5 sm:p-8 rounded-2xl ${theme === 'dark' ? 'bg-gray-800' : 'bg-gray-50'}`}>
+            <div className="flex flex-col sm:flex-row items-start gap-4 sm:space-x-4">
               <img
                 src={blogPost.author.avatar}
                 alt={blogPost.author.name}
@@ -366,10 +367,10 @@ const BlogDetails: React.FC = () => {
               {previousPost ? (
                 <Link 
                   to={`/blog/${previousPost.slug}`}
-                  className={`flex-1 mr-4 p-6 rounded-lg ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'} transition-colors`}
+                  className={`flex-1 min-w-0 mr-4 p-4 sm:p-6 rounded-lg ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'} transition-colors`}
                 >
                   <div className="text-sm text-blue-600 mb-2">← Previous</div>
-                  <div className="font-semibold">{previousPost.title}</div>
+                  <div className="font-semibold line-clamp-2">{previousPost.title}</div>
                 </Link>
               ) : (
                 <div className="flex-1 mr-4"></div>
@@ -378,10 +379,10 @@ const BlogDetails: React.FC = () => {
               {nextPost ? (
                 <Link 
                   to={`/blog/${nextPost.slug}`}
-                  className={`flex-1 ml-4 p-6 rounded-lg text-right ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'} transition-colors`}
+                  className={`flex-1 min-w-0 ml-4 p-4 sm:p-6 rounded-lg text-right ${theme === 'dark' ? 'bg-gray-800 hover:bg-gray-700' : 'bg-gray-100 hover:bg-gray-200'} transition-colors`}
                 >
                   <div className="text-sm text-blue-600 mb-2">Next →</div>
-                  <div className="font-semibold">{nextPost.title}</div>
+                  <div className="font-semibold line-clamp-2">{nextPost.title}</div>
                 </Link>
               ) : (
                 <div className="flex-1 ml-4"></div>

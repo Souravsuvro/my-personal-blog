@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { FaComments, FaTimes } from "react-icons/fa";
 import { askSite } from "../lib/site-ask";
 
@@ -12,6 +13,7 @@ const SUGGESTIONS = [
 ];
 
 const SiteAsk: React.FC = () => {
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [busy, setBusy] = useState(false);
@@ -41,6 +43,8 @@ const SiteAsk: React.FC = () => {
       setBusy(false);
     }
   };
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) return null;
 
   return (
     <div className="fixed bottom-6 left-6 z-50">

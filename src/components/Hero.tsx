@@ -371,7 +371,7 @@ const Hero = () => {
               rel="noopener noreferrer"
               aria-label={ariaLabel}
               data-component={`hero-social-link-${ariaLabel.toLowerCase().replace(/\s+/g, '-')}`}
-              className="text-2xl md:text-3xl text-primary-600 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-100 transition-colors"
+              className="inline-flex items-center justify-center p-2 text-2xl md:text-3xl text-primary-600 hover:text-primary-800 dark:text-primary-300 dark:hover:text-primary-100 transition-colors"
               variants={itemVariants}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
@@ -421,7 +421,7 @@ const Hero = () => {
       {/* Scroll Down Indicator */}
       <motion.div
         data-component="scroll-indicator"
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden sm:block"
         initial={{ opacity: 0, y: 20 }}
         animate={{ 
           opacity: 1, 

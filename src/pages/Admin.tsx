@@ -102,7 +102,7 @@ const Admin: React.FC = () => {
         url="/admin"
         noindex
       />
-      <div className="mb-8 flex items-center justify-between">
+      <div className="mb-8 flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-3xl font-semibold text-slate-900 dark:text-white">CMS Admin</h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">

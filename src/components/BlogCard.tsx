@@ -61,18 +61,8 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
   return (
     <div className="flex flex-col sm:grid sm:grid-cols-2 gap-0 items-stretch glassmorphism dark:dark-card rounded-xl overflow-hidden shadow-lg dark:shadow-dark-glow">
       {/* Blog Image with Navigation Overlay */}
-      <div className="relative h-[250px] sm:h-[500px] overflow-hidden group">
+      <div className="relative h-[240px] sm:h-[300px] xl:h-[340px] overflow-hidden group">
         {renderImage()}
-        
-        {/* Navigation Overlay */}
-        <div className="absolute inset-0 flex items-center justify-between px-4 bg-black/20 sm:bg-transparent sm:group-hover:bg-black/20 transition-colors duration-300">
-          {/* No navigation buttons */}
-        </div>
-        
-        {/* Image Counter */}
-        <div className="absolute bottom-4 right-4 px-3 py-1 rounded-full bg-black/50 backdrop-blur-sm text-white text-xs sm:text-sm">
-          {/* No image counter */}
-        </div>
       </div>
 
       {/* Blog Content */}
@@ -100,10 +90,6 @@ const BlogCard: React.FC<BlogCardProps> = ({ post }) => {
 
         <div className="mt-auto pt-4 border-t border-gray-200 dark:border-dark-200">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="flex items-center gap-3">
-              {/* No author info */}
-            </div>
-
             <Link
               to={`/blog/${post.slug}`}
               className="inline-flex items-center gap-2 text-sm sm:text-base font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 dark:hover:text-primary-300 transition-colors duration-300"

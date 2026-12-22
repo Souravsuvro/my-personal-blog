@@ -213,7 +213,7 @@ const GrowthEngine: React.FC = () => {
       title="AI Growth Engine — trending topics"
       hint="Live topics from Hacker News and dev.to matched to tech, marketing, design and AI keywords. Fuel for content and outreach."
     >
-      {busy && <p className="text-sm text-slate-500">Scanning Hacker News + Reddit…</p>}
+      {busy && <p className="text-sm text-slate-500">Scanning Hacker News + dev.to…</p>}
       {err && <p className="text-sm text-red-600 dark:text-red-400">{err}</p>}
       {topics && topics.length === 0 && !busy && (
         <p className="text-sm text-slate-500">No matching topics right now — try again later.</p>

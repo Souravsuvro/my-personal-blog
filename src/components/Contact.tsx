@@ -310,14 +310,14 @@ const Contact: React.FC = () => {
                       transition={{ delay: index * 0.1 }}
                       whileHover={{ y: -2 }}
                     >
-                      <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 p-0.5">
+                      <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 p-0.5">
                         <div className="w-full h-full rounded-lg bg-white dark:bg-gray-800 flex items-center justify-center group-hover:bg-transparent transition-colors duration-300">
                           <span className="text-sm text-gray-700 dark:text-gray-300 group-hover:text-white transition-colors duration-300">
                             {link.icon}
                           </span>
                         </div>
                       </div>
-                      <span className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 bg-gray-900 dark:bg-gray-700 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap">
+                      <span className="absolute bottom-full left-1/2 mb-1.5 transform -translate-x-1/2 bg-gray-900 dark:bg-gray-700 text-white text-xs py-1 px-2 rounded opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none z-10">
                         {link.label}
                       </span>
                     </motion.a>

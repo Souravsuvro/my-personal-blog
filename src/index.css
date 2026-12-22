@@ -207,6 +207,20 @@ body {
   color: inherit;
   font-weight: 700;
   line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+/* Keep CMS/article headings from overflowing narrow viewports */
+.prose h1 {
+  font-size: clamp(1.625rem, 7vw, 2.25em);
+}
+
+.prose h2 {
+  font-size: clamp(1.375rem, 5.5vw, 1.5em);
+}
+
+.prose h3 {
+  font-size: clamp(1.125rem, 4.5vw, 1.25em);
 }
 
 .prose h2 {
@@ -268,6 +282,36 @@ body {
   border-radius: 0.5rem;
   overflow-x: auto;
   margin: 1.5rem 0;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.dark .prose th,
+.dark .prose td {
+  border-color: #374151;
+}
+
+/* Offset anchored sections below the fixed navbar */
+[id] {
+  scroll-margin-top: 80px;
 }
 
 /* Reading progress animation */

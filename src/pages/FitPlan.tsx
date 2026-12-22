@@ -125,7 +125,7 @@ const FitPlan: React.FC = () => {
             Weeks you can give it <span>{weeks}</span>
           </span>
           <input
-            className="mt-3 w-full"
+            className="mt-3 w-full accent-indigo-600"
             type="range"
             min={1}
             max={16}
@@ -139,7 +139,7 @@ const FitPlan: React.FC = () => {
             Pages or screens <span>{pages}</span>
           </span>
           <input
-            className="mt-3 w-full"
+            className="mt-3 w-full accent-indigo-600"
             type="range"
             min={1}
             max={24}
@@ -153,7 +153,7 @@ const FitPlan: React.FC = () => {
             Integrations <span>{integrations}</span>
           </span>
           <input
-            className="mt-3 w-full"
+            className="mt-3 w-full accent-indigo-600"
             type="range"
             min={0}
             max={8}

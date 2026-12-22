@@ -39,7 +39,7 @@ const LatestWorks: React.FC = () => {
             transition={{ duration: 0.6 }}
             className="inline-block mb-6 px-6 py-2 rounded-full bg-gradient-to-r from-green-400/10 to-blue-400/10 backdrop-blur-sm"
           >
-            <h2 className="text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
+            <h2 className="text-4xl sm:text-5xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-green-400 to-blue-500">
               Latest Works
             </h2>
           </motion.div>
@@ -111,8 +111,11 @@ const LatestWorks: React.FC = () => {
                   onMouseEnter={() => setActiveId(work.id)}
                   onMouseLeave={() => setActiveId(null)}
                 >
-                  {/* Project Image */}
-                  <div className="relative aspect-w-3 aspect-h-2">
+                  {/* Project Image — tap toggles details overlay (touch devices) */}
+                  <div
+                    className="relative aspect-w-3 aspect-h-2 cursor-pointer"
+                    onClick={() => setActiveId((id) => (id === work.id ? null : work.id))}
+                  >
                     <div className={`absolute inset-0 z-10 transition-all duration-500 ${
                       activeId === work.id 
                         ? 'opacity-100 bg-gradient-to-t from-black/90 via-black/50 to-transparent'
@@ -129,9 +132,18 @@ const LatestWorks: React.FC = () => {
                         target.src = `https://via.placeholder.com/600x400?text=${encodeURIComponent(work.title)}`;
                       }}
                     />
-                    <div className={`absolute inset-0 z-20 p-4 flex flex-col justify-end transform transition-all duration-500 ${
-                      activeId === work.id ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
-                    }`}>
+                    <div
+                      className={`absolute inset-0 z-20 p-4 flex flex-col justify-end transition-all duration-500 ${
+                        activeId === work.id ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 pointer-events-none'
+                      }`}
+                      onClick={(e) => {
+                        if ((e.target as HTMLElement).closest("a")) {
+                          e.stopPropagation();
+                        } else {
+                          setActiveId((id) => (id === work.id ? null : work.id));
+                        }
+                      }}
+                    >
                     <div className="flex items-center gap-2 mb-2">
                       <span className={`px-2 py-0.5 rounded-full text-xs font-medium bg-white/10 text-white backdrop-blur-sm`}>
                         {work.category}
