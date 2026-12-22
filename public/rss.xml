@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sourav Sarker Suvra — Blog</title>
+    <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog</link>
+    <description>Technology insights, tutorials, and professional journey of a Full Stack Developer</description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 22 Dec 2026 01:53:59 GMT</lastBuildDate>
+    <atom:link href="https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Future of AI: Transforming Industries</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/ai-future</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/ai-future</guid>
+      <pubDate>Mon, 15 Jan 2024 00:00:00 GMT</pubDate>
+      <description>Exploring how artificial intelligence is revolutionizing various sectors and reshaping our understanding of technology.</description>
+      <category>AI &amp; Automation</category>
+    </item>
+    <item>
+      <title>Modern Software Engineering Practices</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/software-engineering-best-practices</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/software-engineering-best-practices</guid>
+      <pubDate>Tue, 20 Feb 2024 00:00:00 GMT</pubDate>
+      <description>A deep dive into contemporary software development methodologies, tools, and strategies for building scalable applications.</description>
+      <category>Tech Tutorials</category>
+    </item>
+    <item>
+      <title>Career Development in Tech</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/tech-career-growth</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/tech-career-growth</guid>
+      <pubDate>Sun, 10 Mar 2024 00:00:00 GMT</pubDate>
+      <description>Strategies for navigating and accelerating your career in the rapidly evolving technology landscape.</description>
+      <category>Personal Insights</category>
+    </item>
+    <item>
+      <title>Cybersecurity in the Digital Age</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/cybersecurity-digital-age</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/cybersecurity-digital-age</guid>
+      <pubDate>Fri, 05 Apr 2024 00:00:00 GMT</pubDate>
+      <description>Understanding the critical importance of cybersecurity and how to protect digital assets in an increasingly connected world.</description>
+      <category>Industry News</category>
+    </item>
+    <item>
+      <title>Cloud Computing Revolution</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/cloud-computing-trends</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/cloud-computing-trends</guid>
+      <pubDate>Sun, 12 May 2024 00:00:00 GMT</pubDate>
+      <description>Exploring the latest trends in cloud computing and how they are transforming business infrastructure and operations.</description>
+      <category>Learning Resources</category>
+    </item>
+    <item>
+      <title>Blockchain Beyond Cryptocurrency</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/blockchain-applications</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/blockchain-applications</guid>
+      <pubDate>Tue, 18 Jun 2024 00:00:00 GMT</pubDate>
+      <description>Discovering innovative blockchain applications beyond cryptocurrencies, from supply chain to healthcare.</description>
+      <category>Portfolio Projects</category>
+    </item>
+    <item>
+      <title>Exploring the World: A Digital Nomad's Guide</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/digital-nomad-travelling</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/digital-nomad-travelling</guid>
+      <pubDate>Fri, 05 Jul 2024 00:00:00 GMT</pubDate>
+      <description>Insights into balancing work and travel, top destinations for remote workers, and tips for a successful nomadic lifestyle.</description>
+      <category>Tips &amp; Tricks</category>
+    </item>
+    <item>
+      <title>Step-by-Step React Tutorial: Building a Modern Web App</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/react-web-app-tutorial</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/react-web-app-tutorial</guid>
+      <pubDate>Thu, 15 Aug 2024 00:00:00 GMT</pubDate>
+      <description>A comprehensive guide to building a full-featured React application from scratch, covering best practices and advanced techniques.</description>
+      <category>Tech Tutorials</category>
+    </item>
+    <item>
+      <title>Scaling Your Business in the Digital Economy</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/business-growth-strategies</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/business-growth-strategies</guid>
+      <pubDate>Fri, 20 Sep 2024 00:00:00 GMT</pubDate>
+      <description>Innovative strategies for business development, leveraging digital technologies and modern marketing techniques.</description>
+      <category>Industry News</category>
+    </item>
+    <item>
+      <title>Briefing a project in minutes, not a week of email</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/briefing-with-ai-desk</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/briefing-with-ai-desk</guid>
+      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Why I built AI Desk on this site: a structured brief, a copy-ready reply, and a scope sketch clients can send without an API key.</description>
+      <category>Personal Insights</category>
+    </item>
+    <item>
+      <title>What a conversion landing actually has to do</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/conversion-landing-marketflick</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/conversion-landing-marketflick</guid>
+      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Notes from shipping the MarketFlick AI landing: one claim, visible proof, one action — and a live URL you can inspect.</description>
+      <category>Portfolio Projects</category>
+    </item>
+    <item>
+      <title>Working a product across UK and Bangladesh hours</title>
+      <link>https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/uk-bangladesh-delivery</link>
+      <guid isPermaLink="true">https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/blog/uk-bangladesh-delivery</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How I run delivery between UK overlap and Bangladesh hours: written briefs, async updates, and a first version people can actually open.</description>
+      <category>Personal Insights</category>
+    </item>
+  </channel>
+</rss>

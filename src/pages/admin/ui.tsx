@@ -37,12 +37,18 @@ export function Field({
 export function StatusPill({ value }: { value: string }) {
   const colors: Record<string, string> = {
     published: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+    approved: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300",
     draft: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
     archived: "bg-slate-200 text-slate-600 dark:bg-gray-800 dark:text-slate-400",
     paid: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
     pending: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
     refunded: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
     cancelled: "bg-slate-200 text-slate-600 dark:bg-gray-800 dark:text-slate-400",
+    prospect: "bg-slate-200 text-slate-600 dark:bg-gray-800 dark:text-slate-400",
+    contacted: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300",
+    negotiating: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300",
+    live: "bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300",
+    lost: "bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300",
   };
   return (
     <span className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${colors[value] ?? colors.draft}`}>

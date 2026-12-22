@@ -84,6 +84,11 @@ function Footer(): ReactElement {
                 </Link>
               </li>
               <li>
+                <Link to="/growth" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
+                  Growth tools
+                </Link>
+              </li>
+              <li>
                 <a href="/rss.xml" className="text-slate-700 hover:text-indigo-600 dark:text-gray-300 dark:hover:text-indigo-300">
                   RSS
                 </a>

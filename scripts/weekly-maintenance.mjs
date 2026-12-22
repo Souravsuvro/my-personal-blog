@@ -21,7 +21,19 @@ const HOSTS = [
   "https://my-personal-blog-ivory.vercel.app",
 ];
 
-const ROUTES = ["/", "/blog", "/tools", "/builder", "/products", "/admin"];
+const ROUTES = [
+  "/",
+  "/blog",
+  "/tools",
+  "/builder",
+  "/products",
+  "/admin",
+  "/growth",
+  "/seo-tools",
+  "/swot",
+  "/marketing",
+  "/rss.xml",
+];
 
 const lines = [];
 const fail = (msg) => {
