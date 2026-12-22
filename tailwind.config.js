@@ -11,9 +11,16 @@ export default {
   darkMode: 'class',
   theme: {
     screens: {
-      'mobile': '480px',
-      'tablet': '768px',
-      'desktop': '1024px',
+      // Standard Tailwind breakpoints — required: most components use sm:/md:/lg:/xl:
+      sm: '640px',
+      md: '768px',
+      lg: '1024px',
+      xl: '1280px',
+      '2xl': '1536px',
+      // Custom aliases kept for existing usage
+      mobile: '480px',
+      tablet: '768px',
+      desktop: '1024px',
       'large-desktop': '1440px',
     },
     extend: {

@@ -72,12 +72,12 @@ const Navbar: React.FC = () => {
 
   return (
     <nav
-      className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled ? "py-2 glassmorphism" : "py-4 bg-transparent"
+      className={`fixed top-0 z-50 w-full h-[72px] transition-all duration-300 ${
+        scrolled ? "glassmorphism" : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between">
+      <div className="container mx-auto px-4 h-full">
+        <div className="flex h-full items-center justify-between">
           <Link
             to="/"
             className="flex items-center space-x-3"
@@ -158,14 +158,14 @@ const Navbar: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="desktop:hidden fixed inset-0 top-[64px] z-40 bg-black/80 backdrop-blur-xl"
+            className="desktop:hidden absolute inset-x-0 top-full z-40 h-[calc(100dvh-72px)] bg-black/80 backdrop-blur-xl"
             onClick={() => setOpen(false)}
           >
             <motion.nav
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 8 }}
-              className="flex min-h-[calc(100vh-64px)] flex-col items-stretch gap-2 px-6 py-10"
+              className="flex h-full min-h-0 flex-col items-stretch gap-2 overflow-y-auto px-6 py-10"
               onClick={(e) => e.stopPropagation()}
             >
               {NAV_LINKS.map((item) => (

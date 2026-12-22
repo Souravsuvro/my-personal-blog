@@ -312,7 +312,7 @@ const Hero = () => {
     <motion.section
       id="hero"
       data-component="hero-section"
-      className="relative flex flex-col justify-center items-center h-screen max-h-screen min-h-screen px-4 md:px-8 lg:px-16 bg-transparent overflow-hidden"
+      className="relative flex flex-col justify-center items-center min-h-screen px-4 md:px-8 lg:px-16 py-24 bg-transparent overflow-hidden"
       initial="hidden"
       animate="visible"
       variants={containerVariants}
@@ -326,7 +326,7 @@ const Hero = () => {
       >
         <motion.div
           data-component="hero-profile-image"
-          className="md:w-48 md:h-48 lg:w-56 lg:h-56 xl:w-64 xl:h-64 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-primary-600 dark:border-primary-400 shadow-lg"
+          className="w-40 h-40 md:w-48 md:h-48 lg:w-56 lg:h-56 xl:w-64 xl:h-64 mb-4 md:mb-6 rounded-full overflow-hidden border-4 border-primary-600 dark:border-primary-400 shadow-lg flex-shrink-0"
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
