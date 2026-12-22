@@ -19,7 +19,7 @@ const LatestWorks: React.FC = () => {
     : latestWorks;
 
   return (
-    <section id="latest-works" className={`relative py-16 ${
+    <section id="latest-works" className={`relative py-16 overflow-hidden ${
       theme === 'light' 
         ? 'bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50' 
         : 'bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900'

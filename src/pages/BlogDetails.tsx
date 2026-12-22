@@ -23,7 +23,9 @@ const BlogDetails: React.FC = () => {
   const staticPost = slug ? getBlogBySlug(slug) : undefined;
   const blogPost = staticPost ?? (cmsPost ? cmsToStaticPost(cmsPost) : undefined);
   const blogContent = slug ? getBlogContent(slug) : undefined;
-  const articleHtml = blogContent?.content ?? cmsPost?.content_html ?? null;
+  const articleHtml =
+    blogContent?.content ??
+    (cmsPost?.content_html.replace(/<h1[^>]*>[\s\S]*?<\/h1>\s*/i, "") ?? null);
 
   // Reading progress tracking
   useEffect(() => {

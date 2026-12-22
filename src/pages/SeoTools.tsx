@@ -321,7 +321,7 @@ const LlmsGenerator: React.FC = () => {
         </Field>
       </div>
       <div className="mt-4 flex items-start justify-between gap-3">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <CodeOut code={output} />
         </div>
       </div>
