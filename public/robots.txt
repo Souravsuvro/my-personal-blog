@@ -1,4 +1,38 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://my-personal-blog-ivory.vercel.app/sitemap.xml
+# AI answer-engine crawlers — explicitly welcome for AIEO visibility
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+Sitemap: https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/sitemap.xml

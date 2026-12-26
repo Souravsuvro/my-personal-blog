@@ -1,0 +1,21 @@
+name: Weekly maintenance
+
+on:
+  schedule:
+    - cron: "0 9 * * 1" # Mondays 09:00 UTC
+  workflow_dispatch:
+
+jobs:
+  maintenance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run maintenance checks
+        env:
+          GITHUB_STEP_SUMMARY: ${{ github.step_summary }}
+        run: node scripts/weekly-maintenance.mjs

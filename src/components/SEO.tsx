@@ -16,6 +16,7 @@ interface SEOProps {
   articleSection?: string;
   articleTags?: string[];
   schemaMarkup?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
 const DEFAULT_TITLE = `${PROFILE.shortName} — Full-stack product engineer | React, TypeScript, AI delivery`;
@@ -36,6 +37,7 @@ const SEO: React.FC<SEOProps> = ({
   articleSection,
   articleTags = [],
   schemaMarkup,
+  noindex = false,
 }) => {
   const schemas = schemaMarkup
     ? Array.isArray(schemaMarkup)
@@ -84,9 +86,13 @@ const SEO: React.FC<SEOProps> = ({
 
       <meta
         name="robots"
-        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        content={
+          noindex
+            ? "noindex, nofollow"
+            : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+        }
       />
-      <meta name="googlebot" content="index, follow" />
+      {!noindex && <meta name="googlebot" content="index, follow" />}
       <meta httpEquiv="content-language" content="en-US" />
       <meta name="geo.region" content="GB" />
       <meta name="geo.placename" content="United Kingdom / Bangladesh" />

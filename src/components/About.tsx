@@ -1,5 +1,5 @@
-import React, { FC, useState, JSX } from 'react';
-import { motion, MotionProps } from 'framer-motion';
+import React, { FC, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useTheme } from '../context/ThemeContext';
 import { 
   FaMountain, 
@@ -171,7 +171,7 @@ const ProfessionalSkillsWidget: FC = () => {
       headerColor="bg-blue-500/10"
     >
       <div className="space-y-6">
-        {professionalSkills.map((skill, index) => (
+        {professionalSkills.map((skill) => (
           <SkillProgress 
             key={skill.name} 
             {...skill} 
@@ -307,17 +307,23 @@ const HobbyExplorationWidget: FC = () => {
           ))}
         </div>
 
-        <div className="flex justify-center space-x-2 mt-4">
+        <div className="flex justify-center gap-1 mt-4">
           {Object.keys(hobbyData).map((hobby) => (
-            <button 
+            <button
               key={hobby}
               onClick={() => setActiveHobby(hobby)}
-              className={`w-3 h-3 rounded-full ${
-                activeHobby === hobby 
-                  ? 'bg-purple-600' 
-                  : 'bg-gray-300 dark:bg-gray-600'
-              }`}
-            />
+              aria-label={`Show ${hobbyData[hobby as keyof typeof hobbyData].title}`}
+              aria-pressed={activeHobby === hobby}
+              className="flex h-9 w-9 items-center justify-center rounded-full"
+            >
+              <span
+                className={`block rounded-full transition-all duration-300 ${
+                  activeHobby === hobby
+                    ? 'w-3.5 h-3.5 bg-purple-600'
+                    : 'w-2.5 h-2.5 bg-gray-300 dark:bg-gray-600'
+                }`}
+              />
+            </button>
           ))}
         </div>
       </motion.div>

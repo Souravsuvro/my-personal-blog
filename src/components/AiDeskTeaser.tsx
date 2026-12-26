@@ -36,10 +36,10 @@ const AiDeskTeaser: React.FC = () => {
             Open AI Desk
           </Link>
           <Link
-            to="/services"
+            to="/fit"
             className="inline-flex h-12 items-center justify-center rounded-full border border-slate-200 px-5 text-sm font-medium text-slate-800 hover:border-indigo-400 dark:border-white/15 dark:text-slate-100"
           >
-            View services
+            Sketch a fit
           </Link>
         </div>
       </div>

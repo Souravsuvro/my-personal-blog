@@ -164,7 +164,7 @@ const AiDesk: React.FC = () => {
       <SEO
         title="AI Desk — free tools for clients | Sourav Sarker"
         description="Write a project brief, reply, scope sketch, and prompt in the browser. Score copy for clarity. Optional on-device rewrite. No API key."
-        url="https://my-personal-blog-ivory.vercel.app/tools"
+        url="https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app/tools"
         keywords="free AI tools, project brief, prompt builder, readability, on-device model, client intake"
       />
 
@@ -609,7 +609,7 @@ function Output({
       {empty && emptyHint ? (
         <p className={mutedClass}>{emptyHint}</p>
       ) : (
-        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100">{body}</pre>
+        <pre className="whitespace-pre-wrap break-words font-sans text-sm leading-relaxed text-slate-800 dark:text-slate-100">{body}</pre>
       )}
     </div>
   );

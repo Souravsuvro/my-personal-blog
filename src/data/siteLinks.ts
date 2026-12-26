@@ -1,5 +1,11 @@
-/** Verified public profiles for Sourav Sarker Suvra (Souravsuvro). */
-export const SITE_URL = "https://my-personal-blog-ivory.vercel.app";
+/**
+ * Canonical site URL used for SEO (canonical links, OG tags, sitemap, schema).
+ * Netlify is the primary host (it serves the /api functions); set
+ * VITE_SITE_URL at build time on any other host to canonicalize there instead.
+ */
+export const SITE_URL =
+  (import.meta.env.VITE_SITE_URL as string | undefined)?.trim() ||
+  "https://grow-10x-with-sourav-s-suvra-and-ai.netlify.app";
 
 export const PROFILE = {
   name: "Sourav Sarker Suvra",
@@ -72,11 +78,28 @@ export const PROFILE_LINKS: ProfileLink[] = [
   },
 ];
 
+export function pageUrl(path = "/"): string {
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized === "/") return `${SITE_URL}/`;
+  return `${SITE_URL}${normalized}`;
+}
+
+export function shareUrl(path: string): string {
+  if (typeof window !== "undefined" && window.location?.origin) {
+    const normalized = path.startsWith("/") ? path : `/${path}`;
+    return `${window.location.origin}${normalized}`;
+  }
+  return pageUrl(path);
+}
+
 export const NAV_EXTRA = [
   { to: "/services", label: "Services" },
   { to: "/pricing", label: "Pricing" },
+  { to: "/fit", label: "Fit sketch" },
   { to: "/products", label: "Products" },
+  { to: "/resources", label: "Resources" },
   { to: "/faq", label: "FAQ" },
+  { to: "/blog", label: "Blog" },
 ] as const;
 
 export const LEGAL_NAV = [

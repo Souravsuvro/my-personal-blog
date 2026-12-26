@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
-import { FaClock, FaTag } from 'react-icons/fa';
+import { FaClock } from 'react-icons/fa';
 import { blogPosts, BlogPost } from '../data/blogPosts';
 
 const LatestBlogsSlider: React.FC = () => {
@@ -34,18 +34,23 @@ const LatestBlogsSlider: React.FC = () => {
     loadImages();
   }, []);
 
-  // Calculate total slides based on screen size
-  const getItemsPerSlide = () => {
-    if (typeof window !== 'undefined') {
-      if (window.innerWidth < 640) return 1; // Mobile
-      if (window.innerWidth < 1024) return 2; // Tablet
-      return 3; // Desktop
-    }
-    return 3;
-  };
+  const [itemsPerSlide, setItemsPerSlide] = useState(3);
 
-  const itemsPerSlide = getItemsPerSlide();
+  useEffect(() => {
+    const update = () => {
+      const w = window.innerWidth;
+      setItemsPerSlide(w < 640 ? 1 : w < 1024 ? 2 : 3);
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
   const totalSlides = Math.ceil(blogPosts.length / itemsPerSlide);
+
+  useEffect(() => {
+    setCurrentIndex((i) => Math.min(i, Math.max(0, totalSlides - 1)));
+  }, [totalSlides]);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % totalSlides);
@@ -146,6 +151,8 @@ const LatestBlogsSlider: React.FC = () => {
                               <img
                                 src={loadedImages[pageIndex * itemsPerSlide + index]}
                                 alt={blog.title}
+                                loading="lazy"
+                                decoding="async"
                                 className="object-cover w-full h-full transform group-hover:scale-110 transition-transform duration-500"
                               />
                             ) : (
@@ -180,6 +187,10 @@ const LatestBlogsSlider: React.FC = () => {
                                   <img
                                     src={blog.author.avatar}
                                     alt={blog.author.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                    width={32}
+                                    height={32}
                                     className="object-cover"
                                   />
                                 </div>
@@ -231,18 +242,22 @@ const LatestBlogsSlider: React.FC = () => {
           </button>
 
           {/* Pagination Dots */}
-          <div className="flex justify-center mt-6 gap-2">
+          <div className="flex justify-center mt-6 gap-1">
             {Array.from({ length: totalSlides }).map((_, index) => (
               <button
                 key={index}
                 onClick={() => setCurrentIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  currentIndex === index 
-                    ? 'w-6 bg-primary-600 dark:bg-primary-400' 
-                    : 'bg-gray-300 dark:bg-gray-700'
-                }`}
                 aria-label={`Go to slide ${index + 1}`}
-              />
+                className="flex h-8 w-8 items-center justify-center"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-300 ${
+                    currentIndex === index
+                      ? 'w-6 bg-primary-600 dark:bg-primary-400'
+                      : 'w-2 bg-gray-300 dark:bg-gray-700'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>

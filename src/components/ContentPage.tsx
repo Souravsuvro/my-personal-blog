@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "./SEO";
+import Breadcrumbs from "./Breadcrumbs";
 import { SITE_URL } from "../data/siteLinks";
 
 type Props = {
@@ -28,6 +29,7 @@ const ContentPage: React.FC<Props> = ({
       keywords={keywords}
       schemaMarkup={schemaMarkup}
     />
+    <Breadcrumbs items={[{ label: "Home", to: "/" }, { label: title }]} />
     <p className="text-xs font-medium uppercase tracking-[0.18em] text-indigo-600 dark:text-indigo-300">
       Sourav Sarker Suvra
     </p>

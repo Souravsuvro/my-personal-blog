@@ -80,7 +80,7 @@ export function isBackendEnabled(): boolean {
 async function sb(
   path: string,
   opts: { method?: string; body?: unknown; useServiceRole?: boolean } = {}
-): Promise<{ data: any; error: string | null }> {
+): Promise<{ data: unknown; error: string | null }> {
   const { url, anon, service } = getSupabaseEnv();
   if (!url || !anon) return { data: null, error: 'backend_disabled' };
 
@@ -102,13 +102,15 @@ async function sb(
     }
     const data = await res.json().catch(() => null);
     return { data, error: null };
-  } catch (e: any) {
-    return { data: null, error: e?.message || 'network_error' };
+  } catch (e) {
+    return { data: null, error: e instanceof Error ? e.message : 'network_error' };
   }
 }
 
 export function listInquiriesLocal(): Inquiry[] {
-  const raw = readJson<any[]>(KEYS.inquiries, []);
+  const raw = readJson<
+    Array<Partial<Inquiry> & { createdAt?: string; updatedAt?: string }>
+  >(KEYS.inquiries, []);
   return raw.map((item) => ({
     id: item.id || uid(),
     created_at: item.created_at || item.createdAt || nowISO(),

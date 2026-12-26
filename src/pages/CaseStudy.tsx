@@ -1,10 +1,12 @@
 import React from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { FaArrowLeft, FaDownload, FaExternalLinkAlt } from "react-icons/fa";
+import { FaArrowLeft, FaDownload, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import { useTheme } from "../context/ThemeContext";
 import { getWorkBySlug, isExternalUrl, latestWorks } from "../data/works";
 import SEO from "../components/SEO";
-import { SITE_URL } from "../data/siteLinks";
+import Breadcrumbs from "../components/Breadcrumbs";
+import SocialShareButtons from "../components/SocialShareButtons";
+import { SITE_URL, shareUrl } from "../data/siteLinks";
 
 const CaseStudy: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -19,6 +21,7 @@ const CaseStudy: React.FC = () => {
   const fileName = `${work.slug}-screenshot.png`;
   const others = latestWorks.filter((item) => item.slug !== work.slug).slice(0, 3);
   const pageUrl = `${SITE_URL}/work/${work.slug}`;
+  const liveShare = shareUrl(`/work/${work.slug}`);
 
   const creativeWorkSchema = {
     "@context": "https://schema.org",
@@ -50,6 +53,13 @@ const CaseStudy: React.FC = () => {
       />
 
       <div className="container mx-auto max-w-5xl px-4">
+        <Breadcrumbs
+          items={[
+            { label: "Home", to: "/" },
+            { label: "Work", to: "/#latest-works" },
+            { label: work.title },
+          ]}
+        />
         <Link
           to="/#latest-works"
           className={`mb-8 inline-flex items-center gap-2 text-sm ${
@@ -88,6 +98,19 @@ const CaseStudy: React.FC = () => {
               Visit live site
             </a>
           )}
+          {isExternalUrl(work.githubLink) && (
+            <a
+              href={work.githubLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-flex items-center gap-2 rounded-full border px-5 py-2.5 text-sm font-semibold ${
+                light ? "border-slate-300 hover:border-slate-900" : "border-white/20 hover:border-white"
+              }`}
+            >
+              <FaGithub size={14} />
+              Source
+            </a>
+          )}
           <a
             href={work.imageUrl}
             download={fileName}
@@ -105,7 +128,7 @@ const CaseStudy: React.FC = () => {
             light ? "border-slate-200 bg-white" : "border-white/10 bg-[#141414]"
           }`}
         >
-          <img src={work.imageUrl} alt={`${work.title} screenshot`} className="h-auto w-full" />
+          <img src={work.imageUrl} alt={`${work.title} screenshot`} decoding="async" className="h-auto w-full" />
         </figure>
 
         {(work.problem || work.approach || work.result) && (
@@ -139,6 +162,11 @@ const CaseStudy: React.FC = () => {
             )}
           </section>
         )}
+
+        <div className="mt-10">
+          <p className="text-sm font-medium text-slate-500">Share this case study</p>
+          <SocialShareButtons title={work.title} url={liveShare} description={work.description} />
+        </div>
 
         <dl className="mt-10 grid gap-6 sm:grid-cols-3">
           <div>
@@ -177,7 +205,7 @@ const CaseStudy: React.FC = () => {
                     light ? "border-slate-200 bg-white" : "border-white/10 bg-[#141414]"
                   }`}
                 >
-                  <img src={item.imageUrl} alt="" className="h-36 w-full object-cover" />
+                  <img src={item.imageUrl} alt="" loading="lazy" decoding="async" className="h-36 w-full object-cover" />
                   <p className="p-3 text-sm font-semibold">{item.title}</p>
                 </Link>
               ))}

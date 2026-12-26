@@ -369,6 +369,54 @@ npm start</code></pre>
       
       <p>Scaling your business in the digital economy requires a holistic approach that combines technology, strategy, and execution. Focus on building strong foundations, leveraging data for decision-making, and maintaining a customer-centric approach as you grow. The key to sustainable growth lies in adaptability and continuous innovation.</p>
     `
+  },
+  {
+    slug: "briefing-with-ai-desk",
+    content: `
+      <p>Most of the delay on a new website is not the build. It is the week of “can you send more details?” that happens before anyone writes a component.</p>
+      <p>I built <a href="/tools">AI Desk</a> on this portfolio so a client can leave with three artefacts in one sitting: a structured brief, a copy-ready email or WhatsApp message, and a scope sketch with hour bands. Nothing here requires an API key. Drafts stay in the browser until you clear them.</p>
+      <h2>What I ask for, every time</h2>
+      <ul>
+        <li>Goal a visitor should complete</li>
+        <li>Who it is for</li>
+        <li>Deadline, even if it is “flexible”</li>
+        <li>A budget band, not a fake precise number</li>
+        <li>Constraints: mobile-first networks, languages, who owns content</li>
+      </ul>
+      <p>If those five are missing, a quote is theatre. If they are present, I can reply with what is in and out of scope instead of another discovery questionnaire.</p>
+      <h2>Where a model helps — and where it does not</h2>
+      <p>The on-device rewrite tab is optional and stays on your machine. The new <strong>Ask this site</strong> panel answers from published pages (services, pricing bands, live project URLs). It will not invent a case study metric or run code.</p>
+      <p>If you already know the goal, skip the chat and open <a href="/tools">AI Desk</a>. If you want to hire, email <a href="mailto:suravsuvra007@gmail.com">suravsuvra007@gmail.com</a> or use the contact form.</p>
+    `
+  },
+  {
+    slug: "conversion-landing-marketflick",
+    content: `
+      <p>A product landing has one job: make a serious visitor understand the offer and take a single next step. Everything else is optional.</p>
+      <p>The MarketFlick AI marketing surface is live at <a href="https://market-flick-landing.vercel.app/" rel="noopener noreferrer" target="_blank">market-flick-landing.vercel.app</a>. Source: <a href="https://github.com/Souravsuvro/market-flick-landing" rel="noopener noreferrer" target="_blank">github.com/Souravsuvro/market-flick-landing</a>. I am not going to invent a conversion percentage for it. You can open the page and judge the hierarchy yourself.</p>
+      <h2>The layout I keep returning to</h2>
+      <ol>
+        <li>One claim in the first screen</li>
+        <li>Three proof points a buyer can verify later</li>
+        <li>Feature chapters with a sticky outline so people can skip</li>
+        <li>One primary action, repeated, not five competing buttons</li>
+      </ol>
+      <p>Stack on that piece: React, TypeScript, Tailwind, Framer Motion used only where it clarifies order. Motion that does not change understanding is noise on a slow network.</p>
+      <h2>What I reuse on other work</h2>
+      <p>The same proof-first pattern shows up in the <a href="/templates">Quiet SaaS landing</a> template and in finance landings. If you need a similar page, start a brief on <a href="/tools">AI Desk</a> or read the <a href="/work/marketflick-ai">case study</a>.</p>
+    `
+  },
+  {
+    slug: "uk-bangladesh-delivery",
+    content: `
+      <p>I work with people in the UK and Bangladesh. Overlap exists, but it is not a full shared office day. The process has to survive async, or it does not exist.</p>
+      <h2>Written first</h2>
+      <p>Calls are for decisions, not for discovering the brief. I ask for a goal, audience, deadline, and budget band in writing — the same fields AI Desk captures. That message is the contract seed, even before a formal statement of work.</p>
+      <h2>A first version you can open</h2>
+      <p>I would rather ship a public URL with honest copy and a working contact path than a Figma file that pretends to be the product. Demos on this site follow that rule: finance dashboard, MarketFlick landing, Quantum Leaps, doctor appointment admin — each has a URL you can click. Where there is no public live site, I say so and link source if it is public.</p>
+      <h2>Handover</h2>
+      <p>TypeScript, a simple deploy, and notes on env vars beat a surprise “we will document later.” If you want the same shape of engagement, see <a href="/services">services</a> and <a href="/pricing">pricing bands</a>.</p>
+    `
   }
 ];
 
