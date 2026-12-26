@@ -16,4 +16,9 @@ jobs:
             echo "::warning::NETLIFY_BUILD_HOOK_URL secret is not set — skipping deploy trigger"
             exit 0
           fi
-          curl -fsS -X POST "$NETLIFY_BUILD_HOOK_URL"
+          echo "Triggering Netlify build hook..."
+          if ! curl -fsS -X POST "$NETLIFY_BUILD_HOOK_URL"; then
+            echo "::warning::Netlify build hook failed (exit $? ). Primary deployment is on Vercel. Verify the hook URL secret."
+            exit 0
+          fi
+          echo "Netlify deploy triggered successfully."
